@@ -1,10 +1,15 @@
 <?php
 if (isset($_SESSION['user_id']) && $_SESSION['user_id'] ==! '') {
   $userLoginLabel = 'MY ACCOUNT';
+  include './php/fetch_customer_cart_item_count.php';
+  $cartItemCount = $_SESSION['cart_item_count'];
 
 } else {
   $userLoginLabel = 'LOGIN / REGISTER';
+  $cartItemCount = 0;
 }
+
+
 ?>
 
 <header class="header" id="headerMain">
@@ -27,19 +32,20 @@ if (isset($_SESSION['user_id']) && $_SESSION['user_id'] ==! '') {
   <div class="user-section" id="userSection">
     <div class="user-section-background"></div>
     <div class="user-section-content">
+
       <?php
       if ($userLoginLabel == 'LOGIN / REGISTER') {
         echo '<a class="user-section-item" href="login">
         <span>' . $userLoginLabel . '</span>
       </a>';
       } else {
-        echo '<a class="user-section-item" href="profile">
+        echo '<a class="user-section-item" href="logout">
         <span>' . $userLoginLabel . '</span>
-      </a>';
+        </a>';
       }
       ?>
 
-      <a class="user-section-item" href="#">
+      <a class="user-section-item wishlist-widget" href="#">
         <span class="fa-solid fa-heart tool-icon">
           <span class="badge">0</span>
         </span>
@@ -48,7 +54,7 @@ if (isset($_SESSION['user_id']) && $_SESSION['user_id'] ==! '') {
 
       <a class="user-section-item cart-widget" href="#">
         <span class="fa-solid fa-cart-shopping tool-icon">
-          <span class="badge">0</span>
+          <span class="badge"><?php echo $cartItemCount;?></span>
         </span>
         <!--<img alt="Cart" src="./img/icons/cart-icon.svg">-->
         <div class="cart-info">
