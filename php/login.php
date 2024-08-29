@@ -31,7 +31,7 @@ if ($result->num_rows == 1) {
   $row = $result->fetch_assoc();
   session_start();
   $_SESSION['user_id'] = $row['customer_id'];
-    echo $row['email'];
+
   if ($_SESSION['user_id'] == null || $_SESSION['user_id'] == "") {
     header("Location: ../login.html");
   } else {

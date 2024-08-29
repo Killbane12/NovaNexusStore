@@ -12,7 +12,7 @@ if ($conn->connect_error) {
 // Get username and password from the form
 $userID = $_SESSION['user_id'];
 
-$sql = "SELECT COUNT(cart_item.cart_item_id)
+$sql = "SELECT COUNT(cart_item.cart_item_id) AS row_count
         FROM
             cart_item
             JOIN cart ON cart_item.cart_id = cart.cart_id
@@ -23,7 +23,7 @@ $stmt = $conn->prepare($sql);
 $stmt->bind_param("s", $userID);
 $stmt->execute();
 $result = $stmt->get_result();
-$count = mysqli_fetch_assoc($result)['COUNT(cart_item.cart_item_id)'];
+$count = mysqli_fetch_assoc($result)['row_count'];
 
 $_SESSION['cart_item_count'] = $count;
 

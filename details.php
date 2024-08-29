@@ -1,3 +1,13 @@
+<?php
+session_start();
+if (!isset($_SESSION['user_id']) || $_SESSION['user_id'] === '') {
+  $_SESSION['user_id'] = '';
+  echo '<script>alert("Not logged in");</script>';
+} else {
+  echo "<script>alert('You are logged in as " . $_SESSION['user_id'] . "!');</script>";
+}
+?>
+
 <!doctype html>
 <html class="no-js" lang="">
 
@@ -37,10 +47,11 @@
 
 <?php include './template/header.php'; ?>
 
-<?php $t = $_GET['test'];
+<?php //$t = $_GET['test'];
 //echo '<span>' . htmlspecialchars($t) . '</span>';
 //echo "<span>$t</span>";
-?>
+//?>
+
 <div class="section-wrapper">
   <div class="section-product-details">
     <div class="section-details-left">

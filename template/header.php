@@ -2,6 +2,7 @@
 if (isset($_SESSION['user_id']) && $_SESSION['user_id'] ==! '') {
   $userLoginLabel = 'MY ACCOUNT';
   include './php/fetch_customer_cart_item_count.php';
+  echo $count;
   $cartItemCount = $_SESSION['cart_item_count'];
 
 } else {
