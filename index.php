@@ -15,18 +15,20 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
   <meta content="width=device-width, initial-scale=1" name="viewport">
   <title>NovaNexus Computers Sri Lanka | Upgrade Your World</title>
 
+  <!-- CSS LINKS      ------------------------------------------------------>
   <link href="./css/style-boilerplate.css" rel="stylesheet">
   <link href="./css/style.css" rel="stylesheet">
   <link href="./css/header.css" rel="stylesheet">
   <link href="./css/footer.css" rel="stylesheet">
   <link href="./css/main.css" rel="stylesheet">
 
+  <!-- JavaScript Links     ------------------------------------------------>
   <script crossorigin="anonymous" src="./js/http_kit.fontawesome.com_dc6cb5dd0e.js"></script>
   <script src="./js/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
           crossorigin="anonymous"></script>
   <script src="./js/app.js"></script>
 
-<!-- Boilerplate content ------------------------------------------------>
+  <!-- Boilerplate content  ------------------------------------------------>
   <meta content="" name="description">
   <meta content="" property="og:title">
   <meta content="" property="og:type">
@@ -40,7 +42,7 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
 
   <link href="./site.webmanifest" rel="manifest">
   <meta content="#000000" name="theme-color">
-<!--End of Boilerplate content ------------------------------------------>
+  <!--End of Boilerplate content  ------------------------------------------>
 
   <style>
     .header {
@@ -50,10 +52,8 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
 </head>
 
 <body>
-
 <!-- HEADER INCLUSION     ------------------------------------------------>
 <?php include './template/header.php'; ?>
-
 
 <!-- CAROUSEL SECTION     ------------------------------------------------>
 <div class="section-carousel">
