@@ -7,10 +7,27 @@
 
   <link href="./css/font-family.css" rel="stylesheet"/>
   <link href="./css/login.css" rel="stylesheet"/>
+  <script src="/js/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="></script>
+  <style>
+    #loadingImg {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: fit-content;
+    }
+    .loading-section .loading-label {
+      margin: 20px auto 0 30px;
+      font-size: x-large;
+    }
+    .loading-section img{
+      margin: auto auto 0 40px;
+    }
+  </style>
 </head>
 <body>
 <div class="login_box">
-  <form action="./php/login.php" class="login_form" method="POST">
+  <form action="./php/login.php" class="login_form" method="POST" id="customerForm">
     <h2 class="login_title">Login</h2>
     <label for="email">Email:</label>
     <input class="login_input" id="email" name="email" placeholder="Email" required type="text">
@@ -18,11 +35,36 @@
     <label for="password">Password:</label>
     <input class="login_input" id="password" name="password" placeholder="Your passsword" required type="password">
 
-    <button type="submit">Login</button>
+    <input id="submitBtn" type="submit" value="Login">
+
+    <div class="loading-section" id="loadingImg">
+      <img src="http://cdnjs.cloudflare.com/ajax/libs/semantic-ui/0.16.1/images/loader-large.gif" alt="processing..." />
+      <h3 class="loading-label">Loading</h3>
+    </div>
   </form>
   <a href="./php/logout.php">
     <button>LOGOUT</button>
   </a>
 </div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function() {
+
+  });
+
+  function myFunction() {
+    document.getElementById("loadingImg").style.display = "flex";
+    document.getElementById("submitBtn").style.display = "none";
+    // alert("test")
+  }
+
+    document.getElementById("customerForm").addEventListener("submit", myFunction);
+  // $('#customerForm').on('submit', function() {
+  //   document.getElementById("loadingImg").display = "flex";
+  //   document.getElementById("#submitBtn").display = "none";
+  //   return true;
+  // });
+
+</script>
 </body>
 </html>

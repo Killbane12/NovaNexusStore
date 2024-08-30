@@ -3,8 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <title>Login</title>
+
 </head>
 <body>
+
 
 <?php
 $servername = "localhost";
@@ -62,7 +64,7 @@ if ($resultUser->num_rows == 1) {
   $cartCount = mysqli_fetch_assoc($resultCartCount)['row_count'];
 
   if ($customerID == null || $customerID == "") {
-    header("Location: ../login.html");
+    header("Location: login");
   } else {
     session_start();
     $_SESSION['customer_id'] = $customerID;
@@ -72,8 +74,9 @@ if ($resultUser->num_rows == 1) {
     $_SESSION['customer_address'] = $customerAddress;
 
     $_SESSION['cart_item_count'] = $cartCount;
-    sleep(0.075);
-    header("Location: ../");
+    sleep(5);
+
+    header("Location: /compStore");
   }
 } else {
   echo "Invalid username or password!";
