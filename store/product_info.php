@@ -37,21 +37,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["submit"])) {
         echo "Binding parameters failed: (" . $query->errno . ") " . $query->error;
         exit();
     }
-    try {
-        $exec = $query->execute();
-        if ($exec) {
-            echo "<script>
-                    alert('Information successfully saved');
-                    window.location.href = 'admin_panel.php';
-                  </script>";
-            exit();
-        }
-    } catch (mysqli_sql_exception $e) {
-        if ($e->getCode() == 1062) { // Duplicate entry error code for MySQL
-            echo "<script>alert('Primary Key Duplicate: The info ID already exists.'); window.history.back();</script>";
-        } else {
-            echo "<script>alert('Failed to save information: " . $query->error . "');</script>";
-        }
+    $exec = $query->execute();
+    if ($exec) {
+        echo "<script>alert('Information successfully saved');</script>";
+        header("Location: admin_panel.php");
+        exit();
+    } else {
+        echo "<script>alert('Failed to save information: " . $query->error . "');</script>";
     }
 }
 
@@ -79,32 +71,26 @@ if ($product_info_query) {
     <style>
         body {
             font-family: Arial, sans-serif;
-            background-color: #000;
+            background-color: #f0f0f0;
             padding: 20px;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
-            margin: 0;
-            color: #fff;
         }
         .form-container {
-            max-width: 800px;
+            max-width: 600px;
             width: 100%;
-            background-color: #191919;
+            background-color: #ffffff;
             padding: 30px;
             border-radius: 8px;
             box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
             box-sizing: border-box;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
         }
         .form-container h2 {
-            grid-column: span 2;
             text-align: center;
             margin-bottom: 20px;
-            color: #fff;
+            color: #333333;
         }
         .form-group {
             margin-bottom: 20px;
@@ -113,17 +99,18 @@ if ($product_info_query) {
             display: block;
             font-weight: bold;
             margin-bottom: 8px;
-            color: #fff;
+            color: #333333;
         }
-        .form-group .form-input {
-            width: 200%;
+        .form-group input[type="text"],
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
             padding: 10px;
             border: 1px solid #cccccc;
             border-radius: 4px;
             box-sizing: border-box;
             font-size: 14px;
-            color: #fff;
-            background-color: #333;
+            color: #333333;
         }
         .form-group button[type="submit"] {
             background-color: #4CAF50;
@@ -134,11 +121,22 @@ if ($product_info_query) {
             cursor: pointer;
             font-size: 16px;
             transition: background-color 0.3s ease;
-            grid-column: span 2;
-            margin-top: 20px;
         }
         .form-group button[type="submit"]:hover {
             background-color: #45a049;
+        }
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .info-table th, .info-table td {
+            border: 1px solid #dddddd;
+            text-align: left;
+            padding: 8px;
+        }
+        .info-table th {
+            background-color: #f2f2f2;
         }
     </style>
 </head>
@@ -148,23 +146,23 @@ if ($product_info_query) {
         <form action="" method="post" autocomplete="off">
             <div class="form-group">
                 <label for="info_id">Info ID</label>
-                <input class="form-input" type="text" name="info_id" id="info_id" required>
+                <input type="text" name="info_id" id="info_id" required>
             </div>
             <div class="form-group">
                 <label for="capacity">Capacity</label>
-                <input class="form-input" type="text" name="capacity" id="capacity" required>
+                <input type="text" name="capacity" id="capacity" required>
             </div>
             <div class="form-group">
                 <label for="dimension">Dimension</label>
-                <input class="form-input" type="text" name="dimension" id="dimension" required>
+                <input type="text" name="dimension" id="dimension" required>
             </div>
             <div class="form-group">
                 <label for="other_details">Other Details</label>
-                <textarea class="form-input" name="other_details" id="other_details" rows="4" required></textarea>
+                <textarea name="other_details" id="other_details" rows="4" required></textarea>
             </div>
             <div class="form-group">
                 <label for="product_id">Product</label>
-                <select class="form-input" name="product_id" id="product_id" required>
+                <select name="product_id" id="product_id" required>
                     <?php foreach ($products as $product): ?>
                         <option value="<?php echo htmlspecialchars($product['product_id']); ?>">
                             <?php echo htmlspecialchars($product['product_name']); ?>

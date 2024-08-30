@@ -1,3 +1,4 @@
+
 <?php
 include "conn.php";
 
@@ -20,7 +21,6 @@ if ($result === false) {
     }
 }
 
-// Ensure $categories is an array
 if (!is_array($categories)) {
     $categories = array();
 }
@@ -38,18 +38,14 @@ if (!is_array($categories)) {
     
     <script crossorigin="anonymous" src="https://kit.fontawesome.com/dc6cb5dd0e.js"></script>
     <style>
-        body {
+            body {
             display: flex;
             flex-direction: column;
             font-family: "Poppins", sans-serif;
             margin: 0;
             padding: 0;
             color: #E9E9EB;
-            background-color: #0F141C;
-        }
-
-        body.popup-open {
-            overflow: hidden;
+            background-color: #000;
         }
 
         .container-navbar {
@@ -57,7 +53,7 @@ if (!is_array($categories)) {
             flex-direction: row;
             height: auto;
             overflow: hidden;
-            padding-top: 0; /* Add this line to account for the fixed header */
+            padding-top: 0;
         }
 
         .navbar {
@@ -80,139 +76,176 @@ if (!is_array($categories)) {
             color: #fff;
             text-decoration: none;
             margin-bottom: 5px;
-            
         }
 
-        .navbar a:hover {
-            background-color: #161616;
-        }
-
+        .navbar a:hover,
         .navbar .active {
             background-color: #262626;
         }
 
         .content {
-            width: 83%; /* Increase this to fill the remaining space */
-            padding: 0 4%;
+            margin-left: 20%;
+            padding: 30px;
             color: #fff;
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
-            overflow-y: auto;
-            margin-left: 17%; /* This should match the width of your navbar */
+            gap: 85px;
+        }
+
+        .featured-list-item {
+            position: relative;
+            width: 270px;
+            transition: box-shadow 0.25s ease, border 0.25s ease;
+            background-color: #000;
+            padding: 0;
+            border: 1px solid transparent; 
+        }
+
+        .featured-item-imageBox {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            aspect-ratio: 1/1;
+        }
+
+        .featured-list-item:hover {
+            border-color: #fff; 
+            box-shadow: 0 0 1px rgba(255, 255, 255, 0.1); 
+        }
+
+
+        .featured-item-imageBox-img {
+            width: 100%;
             height: 100%;
-        }
-
-        .product-box {
-        background: #2c2c2c;
-        border: 1px solid #444;
-        padding: 10px;
-        border-radius: 15px;
-        width: 22%;
-        height: auto;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: space-between;
-        box-sizing: border-box;
-        margin: 10px;
-        margin-bottom: 15px;
-        position: relative;
-        transition: transform 0.3s ease;
-        }
-
-        
-
-        .product-box:hover {
-        box-shadow: 0 5px 8px rgba(236, 234, 234, 0.2);
-        transform: scale(1.02); /* Slight zoom effect on hover */
-        }
-        .product-box img {
-            width: 200px;
-            height: 220px;
             object-fit: cover;
-            border-radius: 5px;
-            transition: width 0.5s ease;
-            padding-bottom: 20px;
+            transition: transform 0.25s ease;
         }
 
-        .product-box img:hover {
-            width: 225px;
-            height: 220px;
-            object-fit: cover;
-            border-radius: 5px;
+        .featured-list-item:hover .featured-item-imageBox-img {
+            transform: scale(1.08);
+        }
+
+        .featured-list-item:hover .icon_box {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .featured-list-item:hover .hover-options {
+            opacity: 1; /* Display the hover options when hovering */
+        }
+
+        .featured-list-item .hover-options {
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+
+        .icon_box {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            background-color: rgba(17, 23, 33, 0.9);
+            gap: 20px;
+            padding: 10px;
+            position: absolute;
+            top: 0px;
+            right: 0px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+
+        .icon_box i {
+            font-size: 20px;
+            color: #fff;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .icon_box i:hover {
+            color: #aaa;
+            
         }
 
         .product-details {
             text-align: center;
-            display: flex;
-            flex-direction: column;
+            margin-top: 10px;
         }
 
         .filter_textbox {
-            margin: 10px;
+            margin: 10px 0;
             padding: 10px;
             background-color: #000;
-            width: 70%;
+            width: 100%;
             height: 30px;
             color: #FFFFFF;
         }
 
         .filter_btn {
             padding: 10px;
-            width: 76%;
+            width: 100%;
             color: #fff;
-            margin: 10px;
             border-radius: 5px;
             background: #161616;
+            cursor: pointer;
         }
 
         .filter_btn:hover {
             background: #262626;
             box-shadow: 0 5px 8px rgba(236, 234, 234, 0.1);
         }
+/* Existing styles from your code */
 
-        .icon_box {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            gap: 10px;
-            padding: 10px;
+        .hover-options {
+            font-size: x-large;
             position: absolute;
-            top: 10px; 
-            right: 10px; 
-            opacity: 0; 
-            visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease; 
+            align-items: center;
+            flex-direction: column;
+            transition: opacity 0.3s ease;
+            opacity: 1;
+            background-color: rgba(0, 0, 0, 0.7);
+            width: 100%; /* Make sure it fits the container */
+            bottom: 0; /* Position it at the bottom of the product box */
         }
 
-        .product-box:hover .icon_box {
-            opacity: 1; 
-            visibility: visible; 
-        }
-
-        .icon_box i {
-            font-size: 20px;
-            color: #fff;
+        .hover-options .add-to-cart {
+            overflow: hidden;
+            width: 100%;
+            height: 10px;
+            padding: 15px;
             cursor: pointer;
-            transition: color 0.3s ease; 
+            color: white;
+            border: none;
+            background-color: rgba(107, 158, 255, 0.69);
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .icon_box i:hover {
-            color: #000; 
+        
+        .hover-options .add-to-cart .add-to-cart-text span {
+            font-size: large;
+            width: inherit;
+            height: inherit;
+            padding: 15px;
+            text-align: center;
         }
 
-        .icon_box .fa-heart:hover {
-            color: #FF0000;
+        
+        .hover-options .add-to-cart .cart-icon {
+            display: none;
+            margin-left: -140px;
         }
 
-       
+        .hover-options .add-to-cart:hover .add-to-cart-text {
+            transform: translateY(-100%);
+        }   
 
-        /* Make the button visible when hovering over the product box */
-        .product-box:hover .add-to-cart-btn {
-        visibility: visible;
-        opacity: 1;
-        }
+        .hover-options .add-to-cart:hover .cart-icon {
+            display: block;
+            transform: translateY(0%);
+        }   
 
 
         .popup {
@@ -223,23 +256,23 @@ if (!is_array($categories)) {
             top: 0;
             width: 100%;
             height: 100%;
-            overflow: hidden;
-            background-color: rgba(0,0,0,0.7);
+            background-color: rgba(0, 0, 0, 0.7);
             align-items: center;
             justify-content: center;
         }
-
         .popup-content {
             display: flex;
-            width: 600px; 
-            max-width: 90%;
-            background-color: #2c2c2c;
-            padding: 20px;
-            border: 1px solid #444;
-            border-radius: 15px;
-            color: #E9E9EB;
-            position: relative;
-        }
+    width: 600px;
+    max-width: 90%;
+    max-height: 80%; /* Set a maximum height */
+    background-color: #2c2c2c;
+    padding: 20px;
+    border: 1px solid #444;
+    border-radius: 15px;
+    color: #E9E9EB;
+    position: relative;
+    overflow: hidden; /* Hide overflow if content exceeds the box */
+}
 
         .close {
             color: #aaa;
@@ -255,64 +288,36 @@ if (!is_array($categories)) {
         .close:focus {
             color: #E9E9EB;
             text-decoration: none;
-            cursor: pointer;
         }
-
+        
         .popup-image {
             flex: 1;
             max-width: 50%;
+            max-height: 100%; /* Ensures image container does not exceed the popup content height */
             padding-right: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
+        
 
         .popup-details {
             flex: 1;
-            text-align: left;
             display: flex;
             flex-direction: column;
             justify-content: center;
         }
 
         #popupProductImage {
-            max-width: 100%;
-            height: 100%;
-            border-radius: 5px;
-            margin-bottom: 10px;
-        }
-
-
-        #popupProductImage {
-            max-width: 100%;
-            height: 100%;
-            border-radius: 5px;
-            margin-bottom: 10px;
-        }
-
-        .add-to-cart-btn {
-            background-color: #262626;
-            border: none;
-            color: white;
-            padding: 15px 32px;
-            text-align: center;
-            text-decoration: none;
-            display: inline-block;
-            font-size: 16px;
-            margin: 4px 2px;
-            cursor: pointer;
-            border-radius: 4px;
-            visibility: hidden;
-        }
-
-        .add-to-cart-btn:hover {
-            background-color: #444;
-            visibility: visible;
-            opacity: 1;
-        }
-
-        .product-box .add-to-cart-btn {
-        position: relative;
-        bottom: 0;
-        left: 0;
+    max-width: 100%;
+    max-height: 100%; /* Ensures the image does not exceed the container dimensions */
+    width: auto;
+    height: auto;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    object-fit: cover; /* Ensures the image covers the container area */
 }
+
     </style>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
@@ -323,11 +328,13 @@ if (!is_array($categories)) {
             <img alt="logo" class="header-logo-img" src="../img/placeholder-logo.png">
         </div>
         <nav class="header-nav">
-            <ul>
-                <li><a href="../">HOME</a></li>
-                <li><a href="./">STORE</a></li>
-                <li><a href="#">CONTACT US</a></li>
-            </ul>
+
+        <ul>
+        <li><a href="../index.php">HOME</a></li>
+        <li><a href="./index.php">STORE</a></li>
+        <li><a href="#">CONTACT US</a></li>
+        </ul>
+
         </nav>
         <div class="header-search" id="searchBox">
             <input class="header-search-textbox" id="searchInput" name="search" placeholder="Search for products" type="text">
@@ -361,24 +368,26 @@ if (!is_array($categories)) {
         </div>
     </header>
 
-    <div class="container-navbar">
-        <div class="navbar">
-            <input type="text" placeholder="Product name" class="filter_textbox">
-            <input type="text" placeholder="Expected price" class="filter_textbox"><br>
-            <button type="button" class="filter_btn">Filter</button>
+    <div class="navbar">
+    <form action="filter_results.php" method="GET">
+        <input type="text" name="product_name" placeholder="Product name" class="filter_textbox">
+        <input type="number" name="expected_price" placeholder="Expected price" class="filter_textbox"><br>
+        <button type="submit" class="filter_btn">Filter</button>
+    </form>
 
-            <a href="#" class="category-link active" data-name="All">All</a>
+    <a href="#" class="category-link active" data-name="All">All</a>
+    <?php if (!empty($categories)): ?>
+        <?php foreach ($categories as $category): ?>
+            <a href="#" class="category-link" data-name="<?php echo htmlspecialchars($category['category_name']); ?>">
+                <?php echo htmlspecialchars($category['category_name']); ?>
+            </a>
+        <?php endforeach; ?>
+    <?php else: ?>
+        <p>No categories found.</p>
+    <?php endif; ?>
+</div>
 
-            <?php if (!empty($categories)): ?>
-                <?php foreach ($categories as $category): ?>
-                    <a href="#" class="category-link" data-name="<?php echo htmlspecialchars($category['category_name']); ?>">
-                        <?php echo htmlspecialchars($category['category_name']); ?>
-                    </a>
-                <?php endforeach; ?>
-            <?php else: ?>
-                <p>No categories found.</p>
-            <?php endif; ?>
-        </div>
+
 
         <div class="content" id="category-info">
             <!-- Product details will be displayed here -->
@@ -416,22 +425,38 @@ if (!is_array($categories)) {
                             $('#category-info').text(response.error);
                         } else {
                             response.forEach(product => {
-                                const productBox = `
-                                    <div class="product-box">
-                                        <div class="icon_box">
-                                            <i class="fa-solid fa-cart-shopping"></i>
-                                            <i class="fa-solid fa-heart" id="clor"></i>
-                                            <i class="fa-solid fa-magnifying-glass search-icon" data-product='${JSON.stringify(product)}'></i>
-                                        </div>
-                                        <img src="images2/${product.image}" alt="${product.product_name}">
-                                        <h3>${product.product_name}</h3>
-                                        <p>Model: ${product.model}</p>
-                                        <p>RS ${product.price}/=</p>
-                                        
-                                        <div class="product-details">
-                                        </div>
+                               // Updated productBox structure in the AJAX success callback
+                               // Updated productBox structure in the AJAX success callback
+                            const productBox = `
+                                <div class="featured-list-item">
+                                    <div class="featured-item-imageBox">
+                                            <img src="images2/${product.image}" alt="${product.product_name}" class="featured-item-imageBox-img">
+                                        <div class="hover-options">
+                                            <div class="add-to-cart">
+                                                <div class="add-to-cart-text">
+                                                <span>Add to Cart</span>
+                                            </div>
+                                        <div class="cart-icon">
+                                        <i class="fa fa-shopping-cart"></i>
                                     </div>
-                                `;
+                                </div>
+                        </div>
+                    </div>
+
+                            <div class="icon_box">
+                                <i class="fa-solid fa-heart" id="clor"></i>
+                                <i class="fa-solid fa-magnifying-glass search-icon" data-product='${JSON.stringify(product)}'></i>
+                            </div>
+                            
+                            <div class="product-details">
+                            <h3>${product.product_name}</h3>
+                            <p>Model: ${product.model}</p>
+                            <p>RS ${product.price}/=</p>
+                            </div>
+                        </div>
+                    `;
+
+
                                 $('#category-info').append(productBox);
                             });
 
@@ -497,29 +522,16 @@ if (!is_array($categories)) {
     </script>
 
     <script>
-        let cart = [];
-
-        function addToCart(productId) {
-        // Assuming product details are available in the product object
-        const product = products.find(p => p.id === productId);
-        cart.push(product);
-        updateCartCount();
-        }
-
-        function updateCartCount() {
-        // Update the cart count badge in the header
-        $('.cart-badge').text(cart.length);
-
-        <button class="add-to-cart">Add to Cart</button>
-
-        // In the JavaScript
-        $('.add-to-cart').click(function() {
-        const productId = $(this).data('product-id'); // Assuming you add this attribute to the button
-        addToCart(productId);
-        // You might want to display a success message or close the popup here
+     $(document).on('click', '.add-to-cart', function() {
+    const productId = $(this).closest('.featured-list-item').find('.search-icon').data('product').id;
+    addToCart(productId);
+    alert('Product added to cart!'); // Optional: feedback to the user
 });
-}
+
+
+
     </script>
+    
 </body>
 
 </html>

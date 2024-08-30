@@ -50,10 +50,10 @@ if (isset($_GET['product_id'])) {
         .product-details-container {
             background-color: #2c2c2c;
             border: 1px solid #444;
-            padding: 100px;
-            
+            padding: 20px;
+            border-radius: 15px;
             color: #E9E9EB;
-            width: 70%;
+            width: 60%;
             max-width: 800px;
             display: flex;
             flex-direction: column;

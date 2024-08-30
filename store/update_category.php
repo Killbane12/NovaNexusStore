@@ -63,30 +63,28 @@ if (isset($_POST["submit"])) {
         /* General styling */
         body {
             font-family: Arial, sans-serif;
-            background-color: #000;
+            background-color: #f0f0f0;
             padding: 20px;
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
-            color: #ffffff;
         }
 
         .form-container {
             max-width: 700px;
             width: 100%;
-            background-color: #191919;
+            background-color: #ffffff;
             padding: 30px;
             border-radius: 8px;
             box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
             box-sizing: border-box;
-            color: #fff;
         }
 
         .form-container h2 {
             text-align: center;
             margin-bottom: 20px;
-            color: #fff;
+            color: #333333;
         }
 
         .form-group {
@@ -97,7 +95,7 @@ if (isset($_POST["submit"])) {
             display: block;
             font-weight: bold;
             margin-bottom: 8px;
-            color: #fff;
+            color: #333333;
         }
 
         .form-group input[type="text"],
@@ -108,11 +106,11 @@ if (isset($_POST["submit"])) {
             border-radius: 4px;
             box-sizing: border-box;
             font-size: 14px;
-            color: #fff;
+            color: #333333;
         }
 
         .form-group button[type="submit"] {
-            background-color: #393939;
+            background-color: #4CAF50;
             color: #ffffff;
             border: none;
             padding: 12px 20px;
@@ -123,11 +121,11 @@ if (isset($_POST["submit"])) {
         }
 
         .form-group button[type="submit"]:hover {
-            background-color: #000;
+            background-color: #45a049;
         }
 
         .form-group .cancel-btn {
-            background-color: #393939;
+            background-color: #f44336;
             color: #ffffff;
             border: none;
             padding: 12px 20px;
@@ -139,16 +137,13 @@ if (isset($_POST["submit"])) {
         }
 
         .form-group .cancel-btn:hover {
-            background-color: #000;
+            background-color: #e53935;
         }
 
         .form-group .error-message {
-            color: #000;
+            color: red;
             margin-top: 5px;
             font-size: 14px;
-        }
-        .cal{
-            background: #191919;
         }
     </style>
 </head>
@@ -158,11 +153,11 @@ if (isset($_POST["submit"])) {
     <form action="" method="post" autocomplete="off">
         <div class="form-group">
             <label for="category_id">Category ID:</label>
-            <input class="cal" type="number" name="category_id" id="category_id" value="<?php echo htmlspecialchars($category_details['category_id'] ?? ''); ?>" required>
+            <input type="number" name="category_id" id="category_id" value="<?php echo htmlspecialchars($category_details['category_id'] ?? ''); ?>" required>
         </div>
         <div class="form-group">
             <label for="category_name">Category Name:</label>
-            <input class="cal" type="text" name="category_name" id="category_name" value="<?php echo htmlspecialchars($category_details['category_name'] ?? ''); ?>" required>
+            <input type="text" name="category_name" id="category_name" value="<?php echo htmlspecialchars($category_details['category_name'] ?? ''); ?>" required>
         </div>
         <div class="form-group">
             <button type="submit" name="submit">Update Category</button>

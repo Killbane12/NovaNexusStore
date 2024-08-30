@@ -13,13 +13,8 @@ CREATE TABLE product (
     origin VARCHAR(50),
     image varchar(500),
     category_id INT,
-    FOREIGN KEY (category_id) REFERENCES category(category_id),
-  
-  
+    FOREIGN KEY (category_id) REFERENCES category(category_id)
 );
-ALTER TABLE product
-ADD COLUMN other_details VARCHAR(20);
-
 
 CREATE TABLE product_info (
     info_id INT PRIMARY KEY,

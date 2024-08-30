@@ -2,7 +2,7 @@
 $host = 'localhost';
 $user = 'root';
 $pwd = '';
-$db = 'compstore';
+$db = 'database_nsbm';
 
 // Create connection
 $con = mysqli_connect($host, $user, $pwd, $db);
@@ -14,5 +14,3 @@ if (!$con) {
     echo "";
 }
 ?>
-
-
