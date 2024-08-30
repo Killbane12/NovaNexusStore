@@ -1,13 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>Login</title>
-
-</head>
-<body>
-
-
 <?php
 $servername = "localhost";
 $username = "root";
@@ -86,5 +76,3 @@ $stmtUser->close();
 $stmtCartCount->close();
 $conn->close();
 ?>
-</body>
-</html>
