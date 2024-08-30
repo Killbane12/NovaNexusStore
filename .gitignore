@@ -82,6 +82,7 @@ fabric.properties
 #---------------------------------------------#
 
 node_modules
+.idea
 /fonts/
 dist
 .cache
