@@ -31,10 +31,10 @@ $password = $_POST['password'];
 $sqlUser = "SELECT * FROM customer WHERE email = ? AND password_hash = ?";
 
 $sqlCartICount = "SELECT COUNT(cart_item.cart_item_id) AS row_count,
-       cart.cart_id
-        FROM cart_item
-        JOIN cart ON cart_item.cart_id = cart.cart_id
-        WHERE cart.customer_id = ?";
+                              cart.cart_id
+                  FROM cart_item
+                  JOIN cart ON cart_item.cart_id = cart.cart_id
+                  WHERE cart.customer_id = ?";
 
 $stmtUser = $conn->prepare($sqlUser);
 $stmtUser->bind_param("ss", $email, $password);
