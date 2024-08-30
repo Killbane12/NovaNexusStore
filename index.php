@@ -20,10 +20,7 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
   <link href="./css/header.css" rel="stylesheet">
   <link href="./css/footer.css" rel="stylesheet">
   <link href="./css/main.css" rel="stylesheet">
-  <!--  <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet"/>-->
 
-  <!--  <script crossorigin="anonymous" src="https://kit.fontawesome.com/dc6cb5dd0e.js"></script>-->
-  <!--  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>-->
   <script crossorigin="anonymous" src="./js/http_kit.fontawesome.com_dc6cb5dd0e.js"></script>
   <script src="./js/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
           crossorigin="anonymous"></script>
@@ -53,9 +50,11 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
 
 <body>
 
+<!-- HEADER INCLUSION     ------------------------------------------------>
 <?php include './template/header.php'; ?>
 
 
+<!-- CAROUSEL SECTION     ------------------------------------------------>
 <div class="section-carousel">
   <div class="carousel-container">
 
@@ -120,6 +119,8 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
   </div>
 </div>
 
+<!-- CATEGORY SECTION     ------------------------------------------------>
+
 <div class="section-category">
   <div class="section-category-title section-title">
     <span class="section-category-title-text">CATEGORY</span>
@@ -132,6 +133,7 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
   </div>
 </div>
 
+<!-- FEATURED SECTION    ------------------------------------------------>
 
 <!--<div class="section-featured">-->
 <!--  <div class="section-featured-title section-title">-->
@@ -174,10 +176,8 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
   </div>
 </div>
 
-
+<!-- FOOTER INCLUSION    ------------------------------------------------>
 <?php include './template/footer.html'; ?>
-<!--<footer class="footer-section">-->
-<!--</footer>-->
 
 
 </body>

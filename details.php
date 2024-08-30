@@ -14,18 +14,17 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1" name="viewport">
-  <title></title>
+  <title>Product Details</title>
   <link href="./css/style-boilerplate.css" rel="stylesheet">
   <link href="./css/style.css" rel="stylesheet">
   <link href="./css/header.css" rel="stylesheet">
   <link href="./css/footer.css" rel="stylesheet">
   <link href="./css/main_details.css" rel="stylesheet">
 
-  <!--  <script crossorigin="anonymous" src="https://kit.fontawesome.com/dc6cb5dd0e.js"></script>-->
   <script crossorigin="anonymous" src="/js/http_kit.fontawesome.com_dc6cb5dd0e.js"></script>
-  <!--  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>-->
   <script src="/js/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
           crossorigin="anonymous"></script>
+  <script src="./js/details.js"></script>
 
   <meta content="" name="description">
   <meta content="" property="og:title">
@@ -132,7 +131,6 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
 
 <?php include './template/footer.html'; ?>
 
-<script src="./js/details.js"></script>
 </body>
 
 </html>
