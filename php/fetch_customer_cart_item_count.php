@@ -13,11 +13,9 @@ if ($conn->connect_error) {
 $userID = $_SESSION['user_id'];
 
 $sql = "SELECT COUNT(cart_item.cart_item_id) AS row_count
-        FROM
-            cart_item
-            JOIN cart ON cart_item.cart_id = cart.cart_id
-        WHERE
-            cart.customer_id = ?";
+        FROM cart_item
+        JOIN cart ON cart_item.cart_id = cart.cart_id
+        WHERE cart.customer_id = ?";
 
 $stmt = $conn->prepare($sql);
 $stmt->bind_param("s", $userID);

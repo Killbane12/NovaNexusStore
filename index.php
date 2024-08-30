@@ -1,10 +1,10 @@
 <?php
 session_start();
-if (!isset($_SESSION['user_id']) || $_SESSION['user_id'] === '') {
-  $_SESSION['user_id'] = '';
+if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
+  $_SESSION['customer_id'] = '';
   echo '<script>alert("Not logged in");</script>';
 } else {
-  echo "<script>alert('You are logged in as " . $_SESSION['user_id'] . "!');</script>";
+  echo "<script>alert('You are logged in as " . $_SESSION['customer_id'] . "!');</script>";
 }
 ?>
 

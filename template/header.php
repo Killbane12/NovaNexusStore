@@ -1,9 +1,17 @@
 <?php
-if (isset($_SESSION['user_id']) && $_SESSION['user_id'] ==! '') {
+if (isset($_SESSION['customer_id']) && $_SESSION['customer_id'] ==! '') {
   $userLoginLabel = 'MY ACCOUNT';
-  include './php/fetch_customer_cart_item_count.php';
-  echo $count;
+//  include './php/fetch_customer_cart_item_count.php';
+//  echo $count;
+  $customerID = $_SESSION['customer_id'];
+  $customerEmail = $_SESSION['customer_email'];
+  $customerName = $_SESSION['customer_name'];
+  $customerPhone = $_SESSION['customer_phone'];
+  $customerAddress = $_SESSION['customer_address'];
   $cartItemCount = $_SESSION['cart_item_count'];
+  echo $customerID . " " . $customerEmail . " " . $customerName . " " . $customerPhone;
+  echo "<br>";
+  echo $customerAddress;
 
 } else {
   $userLoginLabel = 'LOGIN / REGISTER';
