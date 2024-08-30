@@ -7,27 +7,32 @@
 
   <link href="./css/font-family.css" rel="stylesheet"/>
   <link href="./css/login.css" rel="stylesheet"/>
-  <script src="/js/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="></script>
+  <script integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" src="/js/jquery-3.7.1.min.js"></script>
   <style>
     #loadingImg {
       display: none;
-      flex-direction: column;
       align-items: center;
+      flex-direction: row;
       justify-content: center;
       height: fit-content;
+      padding: 0 10px;
+      gap: 20px
     }
+
     .loading-section .loading-label {
-      margin: 20px auto 0 30px;
-      font-size: x-large;
+      font-size: large;
+      margin: 0 auto 0 0;
     }
-    .loading-section img{
-      margin: auto auto 0 40px;
+
+    .loading-section img {
+      width: 45px;
+      margin: auto 0 0 0;
     }
   </style>
 </head>
 <body>
 <div class="login_box">
-  <form action="./php/login.php" class="login_form" method="POST" id="customerForm">
+  <form action="./php/login.php" class="login_form" id="customerForm" method="POST">
     <h2 class="login_title">Login</h2>
     <label for="email">Email:</label>
     <input class="login_input" id="email" name="email" placeholder="Email" required type="text">
@@ -38,7 +43,7 @@
     <input id="submitBtn" type="submit" value="Login">
 
     <div class="loading-section" id="loadingImg">
-      <img src="http://cdnjs.cloudflare.com/ajax/libs/semantic-ui/0.16.1/images/loader-large.gif" alt="processing..." />
+      <img alt="processing..." src="http://cdnjs.cloudflare.com/ajax/libs/semantic-ui/0.16.1/images/loader-large.gif"/>
       <h3 class="loading-label">Loading</h3>
     </div>
   </form>
@@ -48,7 +53,7 @@
 </div>
 
 <script>
-  document.addEventListener("DOMContentLoaded", function() {
+  document.addEventListener("DOMContentLoaded", function () {
 
   });
 
@@ -58,7 +63,7 @@
     // alert("test")
   }
 
-    document.getElementById("customerForm").addEventListener("submit", myFunction);
+  document.getElementById("customerForm").addEventListener("submit", myFunction);
   // $('#customerForm').on('submit', function() {
   //   document.getElementById("loadingImg").display = "flex";
   //   document.getElementById("#submitBtn").display = "none";
