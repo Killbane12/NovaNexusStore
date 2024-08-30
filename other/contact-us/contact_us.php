@@ -1,3 +1,13 @@
+<?php
+session_start();
+if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
+  $_SESSION['customer_id'] = '';
+  echo '<script>alert("Not logged in");</script>';
+} else {
+  echo "<script>alert('You are logged in as " . $_SESSION['customer_id'] . "!');</script>";
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,6 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
+<?php include './template/header.php'; ?>
     <section id="contact" class="hero">
         <div class="heading">
             <h1>Contact Us</h1>
@@ -56,7 +67,7 @@
                 </div>
 
                 <div class="contact-form">
-                    <form id="contact-form"> 
+                    <form id="contact-form">
                         <h2>Send Message</h2>
                         <div class="input-box">
                             <input type="text" required="true">
@@ -78,6 +89,8 @@
             </div>
         </div>
     </section>
+
+    <?php include './template/footer.html'; ?>
 </body>
 </html>
 

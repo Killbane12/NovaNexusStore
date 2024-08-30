@@ -8,7 +8,7 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
 }
 ?>
 
-<!doctype html>
+<!DOCTYPE html>
 <html class="no-js" lang="">
 
 <head>
@@ -20,7 +20,6 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
   <link href="./css/header.css" rel="stylesheet">
   <link href="./css/footer.css" rel="stylesheet">
   <link href="./css/main_details.css" rel="stylesheet">
-  <!--  <link href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" rel="stylesheet"/>-->
 
   <!--  <script crossorigin="anonymous" src="https://kit.fontawesome.com/dc6cb5dd0e.js"></script>-->
   <script crossorigin="anonymous" src="/js/http_kit.fontawesome.com_dc6cb5dd0e.js"></script>

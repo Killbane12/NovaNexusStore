@@ -8,7 +8,7 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
 }
 ?>
 
-<!doctype html>
+<!DOCTYPE html>
 <html class="no-js" lang="">
 
 <head>
