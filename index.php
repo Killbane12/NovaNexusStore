@@ -10,11 +10,11 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
 
 <!DOCTYPE html>
 <html class="no-js" lang="">
-
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1" name="viewport">
-  <title></title>
+  <title>NovaNexus Computers Sri Lanka | Upgrade Your World</title>
+
   <link href="./css/style-boilerplate.css" rel="stylesheet">
   <link href="./css/style.css" rel="stylesheet">
   <link href="./css/header.css" rel="stylesheet">
@@ -26,7 +26,7 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
           crossorigin="anonymous"></script>
   <script src="./js/app.js"></script>
 
-
+<!-- Boilerplate content ------------------------------------------------>
   <meta content="" name="description">
   <meta content="" property="og:title">
   <meta content="" property="og:type">
@@ -40,6 +40,7 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
 
   <link href="./site.webmanifest" rel="manifest">
   <meta content="#000000" name="theme-color">
+<!--End of Boilerplate content ------------------------------------------>
 
   <style>
     .header {
