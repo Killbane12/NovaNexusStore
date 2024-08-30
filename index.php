@@ -25,7 +25,8 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
   <!--  <script crossorigin="anonymous" src="https://kit.fontawesome.com/dc6cb5dd0e.js"></script>-->
   <!--  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>-->
   <script crossorigin="anonymous" src="./js/http_kit.fontawesome.com_dc6cb5dd0e.js"></script>
-  <script src="./js/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="./js/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+          crossorigin="anonymous"></script>
   <script src="./js/app.js"></script>
 
 

@@ -25,7 +25,8 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
   <!--  <script crossorigin="anonymous" src="https://kit.fontawesome.com/dc6cb5dd0e.js"></script>-->
   <script crossorigin="anonymous" src="/js/http_kit.fontawesome.com_dc6cb5dd0e.js"></script>
   <!--  <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>-->
-  <script src="/js/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+  <script src="/js/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+          crossorigin="anonymous"></script>
 
   <meta content="" name="description">
   <meta content="" property="og:title">
@@ -79,7 +80,7 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
             <span class="product-details-price-discount-price" id="price-discount-price"></span>
           </div>
 
-<!--          <span class="price-current" id="price-current"></span>-->
+          <!--          <span class="price-current" id="price-current"></span>-->
         </div>
         <div class="product-details-features">
           <ul id="product-features"></ul>
@@ -101,7 +102,8 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
               <i class="fas fa-heart"></i> ADD TO WISHLIST
             </button>
           </div>
-        </div><br>
+        </div>
+        <br>
         <div class="product-details-meta">
           <div id="product-sku">
             <span class="meta-label">SKU: </span>

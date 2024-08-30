@@ -1,26 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Login Page</title>
-    <meta charset="UTF-8">
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Login Page</title>
+  <meta charset="UTF-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
 
-    <link href="./css/font-family.css" rel="stylesheet"/>
-    <link href="./css/login.css" rel="stylesheet"/>
+  <link href="./css/font-family.css" rel="stylesheet"/>
+  <link href="./css/login.css" rel="stylesheet"/>
 </head>
 <body>
 <div class="login_box">
-    <form action="./php/login.php" class="login_form" method="POST">
-        <h2 class="login_title">Login</h2>
-        <label for="email">Email:</label>
-        <input class="login_input" id="email" name="email" placeholder="Email" required type="text">
+  <form action="./php/login.php" class="login_form" method="POST">
+    <h2 class="login_title">Login</h2>
+    <label for="email">Email:</label>
+    <input class="login_input" id="email" name="email" placeholder="Email" required type="text">
 
-        <label for="password">Password:</label>
-        <input class="login_input" id="password" name="password" placeholder="Your passsword" required type="password">
+    <label for="password">Password:</label>
+    <input class="login_input" id="password" name="password" placeholder="Your passsword" required type="password">
 
-        <button type="submit">Login</button>
-    </form>
-  <a href="./php/logout.php"><button>LOGOUT</button></a>
+    <button type="submit">Login</button>
+  </form>
+  <a href="./php/logout.php">
+    <button>LOGOUT</button>
+  </a>
 </div>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <?php
-if (isset($_SESSION['customer_id']) && $_SESSION['customer_id'] ==! '') {
+if (isset($_SESSION['customer_id']) && $_SESSION['customer_id'] == !'') {
   $userLoginLabel = 'MY ACCOUNT';
 //  include './php/fetch_customer_cart_item_count.php';
 //  echo $count;
@@ -63,7 +63,7 @@ if (isset($_SESSION['customer_id']) && $_SESSION['customer_id'] ==! '') {
 
       <a class="user-section-item cart-widget" href="#">
         <span class="fa-solid fa-cart-shopping tool-icon">
-          <span class="badge"><?php echo $cartItemCount;?></span>
+          <span class="badge"><?php echo $cartItemCount; ?></span>
         </span>
         <!--<img alt="Cart" src="./img/icons/cart-icon.svg">-->
         <div class="cart-info">
