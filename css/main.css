@@ -504,7 +504,7 @@ body {
     opacity: 1;
   }
 }
-@keyframes fadeSlideUp {
+@keyframes fadeSlideUpx10 {
   from {
     transform: translateY(100%);
     opacity: 0;
