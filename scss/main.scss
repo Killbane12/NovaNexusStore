@@ -194,7 +194,8 @@ body {
   align-items: center;
   flex-direction: column;
   justify-content: space-evenly;
-  height: calc(100dvh - 100px);
+  min-height: calc(100dvh - 100px);
+  max-height: max-content;
   padding: 0 calc((100dvh - 1300px) / 2);
 
   &-title {
@@ -220,6 +221,7 @@ body {
     display: flex;
     flex-direction: column;
     gap: 20px;
+    transition: variables.$transition-base;
     //animation: variables.$animate-category-row;
 
     .row1 {
@@ -246,7 +248,7 @@ body {
     justify-content: center;
     margin: 15px 0;
     pointer-events: none;
-    gap: 2dvw;
+    gap: 1.5dvw;
 
     &:hover {
       animation-play-state: paused;
@@ -255,8 +257,9 @@ body {
 
   &-item {
     position: relative;
-    width: 250px;
-    height: 135px;
+    width: 225px;
+    height: 120px;
+    transition: variables.$transition-base;
 
     &-background {
       position: absolute;
@@ -296,7 +299,7 @@ body {
   position: absolute;
   top: 0;
   left: -50px;
-  width: 120%;
+  width: 122%;
   height: 100%;
   content: "";
   transform: skew(20deg);
@@ -634,5 +637,25 @@ body {
   to {
     transform: translateX(0);
     opacity: 1;
+  }
+}
+
+
+//  =================================================
+//                    MEDIA QUERIES
+//  =================================================
+
+
+@media screen and (min-width: 1500px) {
+  .category-list {
+    &-row {
+      gap: 2dvw;
+      transition: variables.$transition-base;
+    }
+    &-item {
+      width: 250px;
+      height: 135px;
+      transition: variables.$transition-base;
+    }
   }
 }
