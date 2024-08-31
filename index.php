@@ -1,10 +1,14 @@
 <?php
+global $conn;
 session_start();
+require_once './php/db_connection.php'; // Assuming you have a file for database connection
+require_once './php/functions.php'; // Include the file with our new functions
+
 if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
   $_SESSION['customer_id'] = '';
-  echo '<script>alert("Not logged in");</script>';
+  echo '<script>console.log("Not logged in");</script>';
 } else {
-  echo "<script>alert('You are logged in as " . $_SESSION['customer_id'] . "!');</script>";
+  echo "<script>console.log('You are logged in as " . $_SESSION['customer_id'] . "!');</script>";
 }
 ?>
 
@@ -126,11 +130,87 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
   <div class="section-category-title section-title">
     <span class="section-category-title-text">CATEGORY</span>
   </div>
-
   <div class="category-list-section">
-    <!--    <div class="category-list-item">-->
 
-    <!--    </div>-->
+
+
+    <?php
+    $categories = fetchCategories($conn);
+    $itemsPerRow = 5;
+
+
+
+
+//    $width = $_POST['width'];
+//    if(!isset($_POST['width'])){
+////      $_SESSION['screen_size'] = array();
+////      $_SESSION['screen_size']['width'] = intval($width);
+//    }
+//
+//    if(!isset($_POST['width'])){
+//      ?>
+<!--      <script>-->
+<!--        $(document).ready(function () {-->
+<!--          getSize();-->
+<!--        })-->
+<!--        function getSize(){-->
+<!--        console.log("test");-->
+<!--          // document.getElementById('inp_width').value.clear();-->
+<!--          document.getElementById('inp_width').value = window.innerWidth;-->
+<!--          document.getElementById('form_size').submit();-->
+<!--        }-->
+<!--      </script>-->
+<!--<!--      <body onload='getSize()'>-->-->
+<!--        <form method='post' id='form_size'>-->
+<!--          <input type='hidden' name='width' id='inp_width' value="hey"/>-->
+<!--        </form>-->
+<!--<!--      </body>-->-->
+<!--      --><?php
+//    }else{
+////      var_dump($_SESSION['screen_size']);
+//    }
+
+
+
+
+
+//    $itemsPerRow = $_SESSION['screen_size'];
+//    $windowWidth = "<script type='text/javascript'>document.write(window.innerWidth);</script>";
+//    echo '<script> console.log("hi"+"'.$GLOBALS ['width'].'")</script>';
+//    if ($GLOBALS ['width'] > 1500) {$itemsPerRow = 5;}else{$itemsPerRow = 4;}
+    $extraItemsPerSide = 3;
+    $rowIncrement = 0;
+
+    for ($i = 0; $i < count($categories); $i += $itemsPerRow) {
+      $rowIncrement++;
+      echo "<div class='category-list-row row{$rowIncrement}'>";
+
+      // Extra items before
+      for ($j = 0; $j < $extraItemsPerSide; $j++) {
+        echo "<div class='category-list-item'><div class='category-list-item-background' style='background-color: rgb(50 50 50 / 45%)'></div></div>";
+      }
+
+      // Actual category items
+      for ($j = 0; $j < $itemsPerRow && ($i + $j) < count($categories); $j++) {
+        $category = $categories[$i + $j];
+        $categoryName = $category['category_name'];
+        $imageName = strtolower(str_replace(' ', '_', $categoryName));
+        $imagePath = '/compstore/img/catg_'.$imageName.'.jpg';
+        echo "
+                    <div class='category-list-item'>
+                        <div class='category-list-item-background unskew_background' style='--img_url: url($imagePath)'></div>
+                        <span class='category-list-item-label'>{$categoryName}</span>
+                    </div>";
+      }
+
+      // Extra items after
+      for ($j = 0; $j < $extraItemsPerSide; $j++) {
+        echo "<div class='category-list-item'><div class='category-list-item-background' style='background-color: rgb(50 50 50 / 45%)'></div></div>";
+      }
+
+      echo "</div>";
+    }
+    ?>
   </div>
 </div>
 
@@ -173,7 +253,12 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
     <span class="section-featured-title-text">FEATURED PRODUCTS</span>
   </div>
   <div class="featured-list-section">
-
+    <?php
+    $featuredProducts = fetchFeaturedProducts($conn);
+    foreach ($featuredProducts as $product) {
+      echo generateProductItemHTML($product);
+    }
+    ?>
   </div>
 </div>
 
