@@ -6,6 +6,59 @@ body {
   background-color: #0F141C;
 }
 
+.header-main {
+  position: sticky;
+  z-index: 200;
+  top: 0;
+}
+
+.user-dropdown-menu-options {
+  position: absolute;
+  z-index: 199;
+  right: auto;
+  left: calc((100% + 1015px) / 2);
+  display: none;
+  align-items: center;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  width: 150px;
+  color: #E9E9EB;
+  background-color: unset;
+  animation: fadeSlideUpx1 alternate 0.25s ease;
+  gap: 0;
+}
+.user-dropdown-menu-options .dropdown-option {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: center;
+  width: inherit;
+  height: 50px;
+  border-bottom: 1px solid rgba(68, 68, 68, 0.8);
+  margin: auto 0;
+  transition: 0.25s ease;
+}
+.user-dropdown-menu-options .dropdown-option .user-dropdown-item {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  justify-content: flex-start;
+  width: inherit;
+  padding-left: 20px;
+  gap: 15px;
+  height: inherit;
+  transition: 0.25s ease;
+  text-align: center;
+  text-decoration: none;
+  color: #E9E9EB;
+  background: #202020;
+}
+.user-dropdown-menu-options .dropdown-option .user-dropdown-item:hover {
+  color: #C2C2C2;
+  transition: 0.25s ease;
+  background-color: rgba(40, 44, 49, 0.9);
+}
+
 .header {
   position: sticky;
   z-index: 200;
@@ -73,7 +126,7 @@ body {
 }
 .header-search-textbox:hover {
   transition: 0.2s;
-  background-color: rgba(23, 25, 28, 0.65);
+  background-color: rgba(21, 23, 27, 0.8);
 }
 .header-search-button {
   width: 25%;
@@ -94,7 +147,7 @@ body {
 .header-search-button:hover {
   transition: 0.2s;
   color: #C2C2C2;
-  background-color: rgba(23, 25, 28, 0.65);
+  background-color: rgba(21, 23, 27, 0.8);
 }
 .header .user-section {
   position: relative;
@@ -123,6 +176,12 @@ body {
   margin: 0 auto 0 20px;
   gap: 10px;
 }
+.header .user-section .user-section-item-wrapper {
+  display: flex;
+}
+.header .user-section .user-section-item-wrapper:hover ~ .user-dropdown-menu-options {
+  background-color: red;
+}
 .header .user-section-item {
   font-size: 14px;
   font-weight: 500;
@@ -137,6 +196,9 @@ body {
   transition: 0.1s;
   text-decoration: none;
   color: #E9E9EB;
+  border: none;
+  outline: none;
+  background: unset;
   gap: 8px;
 }
 .header .user-section-item img {
@@ -202,8 +264,15 @@ body {
   scale: 1.02;
 }
 
-body .body_div {
-  padding: 0 calc((100% - 1300px) / 2);
+@keyframes fadeSlideUpx1 {
+  from {
+    transform: translateY(10%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 /*# sourceMappingURL=header.css.map */

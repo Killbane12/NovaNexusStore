@@ -1,4 +1,3 @@
-
 @use 'variables';
 
 
@@ -13,7 +12,64 @@ body {
 
 
 // Header styles ------------------------------------------------------------------------------------------------------
+.header-main {
+  position: sticky;
+  z-index: 200;
+  top: 0;
+}
 
+.user-dropdown-menu-options {
+  position: absolute;
+  z-index: 199;
+  right: auto;
+  left: calc((100% + 1015px) / 2);
+  display: none;
+  align-items: center;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  width: 150px;
+  color: #E9E9EB;
+  //outline: 1px solid #FFFFFF80;
+  background-color: unset;
+  animation: fadeSlideUpx1 alternate variables.$hover-transition-duration ;
+  gap: 0;
+
+  .dropdown-option {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: center;
+    width: inherit;
+    height: 50px;
+    border-bottom: 1px solid rgba(68, 68, 68, 0.8);
+    margin: auto 0;
+    transition: variables.$hover-transition-duration;
+
+    .user-dropdown-item {
+      display: flex;
+      align-items: center;
+      flex-direction: row;
+      justify-content: flex-start;
+      width: inherit;
+      padding-left: 20px;
+      gap: 15px;
+      height: inherit;
+      transition: variables.$hover-transition-duration;
+      text-align: center;
+      text-decoration: none;
+      color: variables.$text-color;
+      //border-bottom: 1px solid #FFFFFF80;
+      background: variables.$user-section-bg-color;
+
+      &:hover {
+        color: variables.$text-color-hover;
+        transition: variables.$hover-transition-duration;
+        background-color: rgba(40, 44, 49, 0.9);
+      }
+    }
+
+  }
+}
 
 .header {
   position: sticky;
@@ -146,7 +202,7 @@ body {
       left: 0;
       transform: skew(-25deg);
       border-left: variables.$header-section-border;
-      background: variables.$user-section-bg;
+      background: variables.$user-section-bg-color;
     }
 
     &-content {
@@ -157,6 +213,15 @@ body {
       flex-direction: row-reverse;
       margin: 0 auto 0 20px;
       gap: 10px;
+    }
+
+    .user-section-item-wrapper {
+      display: flex;
+
+    }
+
+    .user-section-item-wrapper:hover ~ .user-dropdown-menu-options {
+      background-color: red;
     }
 
     &-item {
@@ -173,6 +238,9 @@ body {
       transition: variables.$transition-base - 0.1s;
       text-decoration: none;
       color: variables.$text-color;
+      border: none;
+      outline: none;
+      background: unset;
       gap: 8px;
 
       img {
@@ -256,9 +324,14 @@ body {
   }
 }
 
-
-body .body_div {
-  padding: 0 calc((100% - 1300px) / 2);
-
+@keyframes fadeSlideUpx1 {
+  from {
+    transform: translateY(10%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
