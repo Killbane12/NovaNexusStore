@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', function () {
     showSlide(currentSlide - 1);
   }
 
-  // let slider = setInterval(nextSlide, timer);  // Change slide every 10 seconds
+  let slider = setInterval(nextSlide, timer);  // Change slide every 10 seconds
 
   indicators.forEach(function (indicator, index) {
     indicator.addEventListener('click', function () {

@@ -1,5 +1,8 @@
 <?php
 session_start();
+require_once './php/db_connection.php'; // Assuming you have a file for database connection
+require_once './php/functions.php'; // Include the file with our new functions
+
 if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
   $_SESSION['customer_id'] = '';
   echo '<script>alert("Not logged in");</script>';

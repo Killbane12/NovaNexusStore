@@ -1,8 +1,8 @@
 <?php
 global $conn;
 session_start();
-require_once './php/db_connection.php'; // Assuming you have a file for database connection
-require_once './php/functions.php'; // Include the file with our new functions
+require_once './php/db_connection.php';
+require_once './php/functions.php';
 
 if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
   $_SESSION['customer_id'] = '';
@@ -118,9 +118,7 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
     </div>
     <div class="arrow-icon arrows-right">
       <i class="fa-solid fa-chevron-right"></i>
-    </div>
-    <!--    <i class="fa-solid fa-chevron-left arrow-icon arrows-left"></i>-->
-    <!--    <i class="fa-solid fa-chevron-right arrow-icon arrows-right"></i>-->
+    </div
   </div>
 </div>
 
@@ -132,52 +130,9 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
   </div>
   <div class="category-list-section">
 
-
-
     <?php
     $categories = fetchCategories($conn);
     $itemsPerRow = 5;
-
-
-
-
-//    $width = $_POST['width'];
-//    if(!isset($_POST['width'])){
-////      $_SESSION['screen_size'] = array();
-////      $_SESSION['screen_size']['width'] = intval($width);
-//    }
-//
-//    if(!isset($_POST['width'])){
-//      ?>
-<!--      <script>-->
-<!--        $(document).ready(function () {-->
-<!--          getSize();-->
-<!--        })-->
-<!--        function getSize(){-->
-<!--        console.log("test");-->
-<!--          // document.getElementById('inp_width').value.clear();-->
-<!--          document.getElementById('inp_width').value = window.innerWidth;-->
-<!--          document.getElementById('form_size').submit();-->
-<!--        }-->
-<!--      </script>-->
-<!--<!--      <body onload='getSize()'>-->-->
-<!--        <form method='post' id='form_size'>-->
-<!--          <input type='hidden' name='width' id='inp_width' value="hey"/>-->
-<!--        </form>-->
-<!--<!--      </body>-->-->
-<!--      --><?php
-//    }else{
-////      var_dump($_SESSION['screen_size']);
-//    }
-
-
-
-
-
-//    $itemsPerRow = $_SESSION['screen_size'];
-//    $windowWidth = "<script type='text/javascript'>document.write(window.innerWidth);</script>";
-//    echo '<script> console.log("hi"+"'.$GLOBALS ['width'].'")</script>';
-//    if ($GLOBALS ['width'] > 1500) {$itemsPerRow = 5;}else{$itemsPerRow = 4;}
     $extraItemsPerSide = 3;
     $rowIncrement = 0;
 
@@ -195,7 +150,7 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
         $category = $categories[$i + $j];
         $categoryName = $category['category_name'];
         $imageName = strtolower(str_replace(' ', '_', $categoryName));
-        $imagePath = '/compstore/img/catg_'.$imageName.'.jpg';
+        $imagePath = '/compstore/img/catg_' . $imageName . '.jpg';
         echo "
                     <div class='category-list-item'>
                         <div class='category-list-item-background unskew_background' style='--img_url: url($imagePath)'></div>
@@ -215,38 +170,6 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
 </div>
 
 <!-- FEATURED SECTION    ------------------------------------------------>
-
-<!--<div class="section-featured">-->
-<!--  <div class="section-featured-title section-title">-->
-<!--    <span class="section-featured-title-text">FEATURED</span>-->
-<!--  </div>-->
-
-<!--  <div class="featured-list-section">-->
-<!--    <div class="featured-list-item">-->
-<!--      <div class="featured-item-imageBox">-->
-<!--        <div class="featured-item-imageBox-img">-->
-<!--          <img src="./img/item-00001.jpg" alt="item000-1">-->
-<!--        </div>-->
-<!--        <div class="discount_badge">50%</div>-->
-<!--      </div>-->
-<!--      <div class="featured-item-text">-->
-<!--        <span class="featured-item-text-name">Gigabyte Z790 Aorus Elite AX ATX Motherboard</span>-->
-<!--        <div class="featured-item-text-price">-->
-<!--          <div class="item-amount">-->
-<!--            <span class="price_unit">රු. </span>-->
-<!--            <span class="featured-item-text-msr_price">159,500.00</span>-->
-<!--          </div>-->
-<!--          <div class="item-current_amount" id="curentAmount">-->
-<!--            <span class="price_unit">රු. </span>-->
-<!--            <span class="featured-item-text-msr_price">145,000.00</span>-->
-<!--          </div>-->
-<!--        </div>-->
-<!--      </div>-->
-<!--    </div>-->
-
-<!--  </div>-->
-
-<!--</div>-->
 
 <div class="section-featured">
   <div class="section-featured-title section-title">
