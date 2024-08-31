@@ -1,13 +1,12 @@
-
 @use 'variables';
 
 .section-footer {
   font-family: variables.$font-stack;
+  font-size: small;
   padding: 3rem 0;
   color: #FFFFFF;
   border-top: solid 1px rgb(255 255 255 / 25%);
   background-color: variables.$footer-bg-color;
-  font-size: small;
 
   .footer-container {
     max-width: 1200px;

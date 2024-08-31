@@ -149,14 +149,14 @@
         box-sizing: border-box;
         height: 45px;
         border: 2px solid rgb(255 255 255 / 20%);
-        background-color: #0e1c2b;
+        background-color: #0E1C2B;
 
         button {
           display: flex;
-          width: 23px;
-          justify-content: center;
           align-content: center;
           flex-wrap: wrap;
+          justify-content: center;
+          width: 23px;
           padding: 7px 10px;
           cursor: pointer;
           color: variables.$text-color;
@@ -173,7 +173,7 @@
           border-right: 2px solid rgb(255 255 255 / 20%);
           border-left: 2px solid rgb(255 255 255 / 20%);
           outline: none;
-          background-color: #25303b;
+          background-color: #25303B;
           //box-shadow: 0px -4px 11px inset #000;
 
           &::-webkit-outer-spin-button,

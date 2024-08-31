@@ -178,8 +178,8 @@ body {
 .category-list-section {
   display: flex;
   flex-direction: column;
-  gap: 20px;
   transition: 0.2s;
+  gap: 20px;
 }
 .category-list-section .row1 {
   margin-left: -30px;
@@ -526,8 +526,8 @@ body {
 }
 @media screen and (min-width: 1500px) {
   .category-list-row {
-    gap: 2dvw;
     transition: 0.2s;
+    gap: 2dvw;
   }
   .category-list-item {
     width: 250px;
