@@ -50,10 +50,10 @@ function updateProductDetails(product) {
 
   // // updating prices
   document.getElementById('price-msr-price').textContent = `${product.originalPrice.toLocaleString(undefined,
-    {'minimumFractionDigits':2,'maximumFractionDigits':2})}`;
+    {'minimumFractionDigits': 2, 'maximumFractionDigits': 2})}`;
   console.log(product.originalPrice);
   document.getElementById('price-discount-price').textContent = `${product.currentPrice.toLocaleString(undefined,
-    {'minimumFractionDigits':2,'maximumFractionDigits':2})}`;
+    {'minimumFractionDigits': 2, 'maximumFractionDigits': 2})}`;
 
   // document.querySelector('.product-details-price .price-original').textContent = `රු. ${product.originalPrice.toLocaleString()}`;
   // document.querySelector('.product-details-price .price-current').textContent = `රු. ${product.currentPrice.toLocaleString()}`;
@@ -88,7 +88,7 @@ document.getElementById('quantity-minus').addEventListener('click', function () 
     quantityInput.value = parseInt(quantityInput.value) - 1;
   }
 });
-document.getElementById('quantity-plus').addEventListener('click', function ()  {
+document.getElementById('quantity-plus').addEventListener('click', function () {
   quantityInput.value = parseInt(quantityInput.value) + 1;
 });
 
