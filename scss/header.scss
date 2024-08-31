@@ -28,10 +28,10 @@ body {
   flex-direction: column;
   flex-wrap: nowrap;
   width: 150px;
-  color: #E9E9EB;
+  animation: fadeSlideUpx1 alternate variables.$hover-transition-duration;
   //outline: 1px solid #FFFFFF80;
+  color: #E9E9EB;
   background-color: unset;
-  animation: fadeSlideUpx1 alternate variables.$hover-transition-duration ;
   gap: 0;
 
   .dropdown-option {
@@ -41,9 +41,9 @@ body {
     justify-content: center;
     width: inherit;
     height: 50px;
-    border-bottom: 1px solid rgba(68, 68, 68, 0.8);
     margin: auto 0;
     transition: variables.$hover-transition-duration;
+    border-bottom: 1px solid rgba(68, 68, 68, 0.8);
 
     .user-dropdown-item {
       display: flex;
@@ -51,19 +51,19 @@ body {
       flex-direction: row;
       justify-content: flex-start;
       width: inherit;
-      padding-left: 20px;
-      gap: 15px;
       height: inherit;
+      padding-left: 20px;
       transition: variables.$hover-transition-duration;
       text-align: center;
       text-decoration: none;
       color: variables.$text-color;
-      //border-bottom: 1px solid #FFFFFF80;
       background: variables.$user-section-bg-color;
+      //border-bottom: 1px solid #FFFFFF80;
+      gap: 15px;
 
       &:hover {
-        color: variables.$text-color-hover;
         transition: variables.$hover-transition-duration;
+        color: variables.$text-color-hover;
         background-color: rgba(40, 44, 49, 0.9);
       }
     }

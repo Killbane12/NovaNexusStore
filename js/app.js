@@ -49,8 +49,6 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 
-
-
 // ================================================
 // Other Scripts
 // ================================================
@@ -97,7 +95,6 @@ document.addEventListener('DOMContentLoaded', function () {
     userOptionsDiv.style.display = 'none';
   });
 });
-
 
 
 // document.querySelector('.resize-text').forEach(function(){
