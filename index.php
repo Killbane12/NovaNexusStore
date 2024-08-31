@@ -118,7 +118,7 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
     </div>
     <div class="arrow-icon arrows-right">
       <i class="fa-solid fa-chevron-right"></i>
-    </div
+    </div>
   </div>
 </div>
 

@@ -16,8 +16,6 @@ if (isset($_SESSION['customer_id']) && $_SESSION['customer_id'] == !'') {
   $userLoginLabel = 'LOGIN / REGISTER';
   $cartItemCount = 0;
 }
-
-
 ?>
 
 <header class="header" id="headerMain">
@@ -47,7 +45,7 @@ if (isset($_SESSION['customer_id']) && $_SESSION['customer_id'] == !'') {
         <span>' . $userLoginLabel . '</span>
       </a>';
       } else {
-        echo '<a class="user-section-item" href="logout">
+        echo '<a class="user-section-item user-dropdown-menu" href="logout">
         <span>' . $userLoginLabel . '</span>
         </a>';
       }
