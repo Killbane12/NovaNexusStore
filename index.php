@@ -17,7 +17,7 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1" name="viewport">
-  <title>NovaNexus Computers Sri Lanka | Upgrade Your World</title>
+  <title>NovaNexus Technologies Sri Lanka | Upgrade Your World</title>
 
   <!-- CSS LINKS      ------------------------------------------------------>
   <link href="./css/style-boilerplate.css" rel="stylesheet">

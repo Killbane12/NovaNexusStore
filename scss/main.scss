@@ -283,7 +283,7 @@ body {
       bottom: 10px;
       left: -47px;
       color: white;
-      text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+      filter: drop-shadow(2px 2px 1px rgba(34, 134, 246, 0));
       transition: variables.$hover-transition-duration;
     }
 
@@ -304,7 +304,7 @@ body {
   &:hover{
     outline: 1px solid rgba(34, 133, 245, 0.3);
     transition: variables.$hover-transition-duration;
-    filter: drop-shadow(1px 1px 2px rgba(34, 133, 245, 0.6));
+    filter: drop-shadow(2px 2px 6px rgba(34, 133, 245, 0.6));
   }
 }
 
