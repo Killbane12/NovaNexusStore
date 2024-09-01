@@ -28,7 +28,7 @@ body {
   flex-direction: column;
   flex-wrap: nowrap;
   width: 150px;
-  animation: fadeSlideUpx1 alternate variables.$hover-transition-duration;
+  animation: fadeSlideDownx1 variables.$hover-transition-duration;
   //outline: 1px solid #FFFFFF80;
   color: #E9E9EB;
   background-color: unset;
@@ -324,9 +324,9 @@ body {
   }
 }
 
-@keyframes fadeSlideUpx1 {
+@keyframes fadeSlideDownx1 {
   from {
-    transform: translateY(10%);
+    transform: translateY(-10%);
     opacity: 0;
   }
   to {

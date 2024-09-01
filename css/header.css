@@ -22,7 +22,7 @@ body {
   flex-direction: column;
   flex-wrap: nowrap;
   width: 150px;
-  animation: fadeSlideUpx1 alternate 0.25s ease;
+  animation: fadeSlideDownx1 0.25s ease;
   color: #E9E9EB;
   background-color: unset;
   gap: 0;
@@ -264,9 +264,9 @@ body {
   scale: 1.02;
 }
 
-@keyframes fadeSlideUpx1 {
+@keyframes fadeSlideDownx1 {
   from {
-    transform: translateY(10%);
+    transform: translateY(-10%);
     opacity: 0;
   }
   to {

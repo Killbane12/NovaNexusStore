@@ -70,28 +70,31 @@ document.addEventListener('DOMContentLoaded', function () {
 
   userNameLabel.style.cursor = 'pointer';
 
+  userNameLabel.addEventListener('click', function () {
+    window.location.href = "profile";
+  })
+
   userNameLabel.addEventListener('mouseover', function () {
     userOptionsDiv.style.display = 'flex';
-    userOptionsDiv.style.animation = 'fadeSlideUpx1 0.25s ease';
+    userOptionsDiv.style.animation = 'fadeSlideDownx1 0.25s ease';
   });
 
   userNameLabelWrapper.addEventListener('mouseleave', function () {
     userOptionsDiv.style.display = 'none';
-    userOptionsDiv.style.animation = 'fadeSlideUpx1 reverse 0.25s ease';
   });
 
-  if (userOptionsDiv.style.display === 'flex') {
-    userNameLabelWrapper.addEventListener('mouseenter', function () {
-      userOptionsDiv.style.display = 'flex';
-    });
-  }
-
+  // if (userOptionsDiv.style.display === 'flex') {
+  //   userNameLabelWrapper.addEventListener('mouseenter', function () {
+  //     userOptionsDiv.style.display = 'flex';
+  //   });
+  // }
 
   userOptionsDiv.addEventListener('mouseenter', function () {
     userOptionsDiv.style.display = 'flex';
   });
 
   userOptionsDiv.addEventListener('mouseleave', function () {
+    userOptionsDiv.style.animation = 'fadeSlideDownx1 reverse 0.25s ease';
     userOptionsDiv.style.display = 'none';
   });
 });
