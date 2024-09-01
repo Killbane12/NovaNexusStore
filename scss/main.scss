@@ -278,10 +278,13 @@ body {
       font-weight: bold;
       position: absolute;
       z-index: 1;
+      text-align: end;
+      width: inherit;
       bottom: 10px;
-      left: 10px;
+      left: -47px;
       color: white;
       text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+      transition: variables.$hover-transition-duration;
     }
 
     &:hover {
@@ -293,21 +296,49 @@ body {
 .unskew_background {
   pointer-events: auto;
   --img_url: url(../img/slide1.jpg);
+  transition: variables.$hover-transition-duration;
+  background-color: black;
+  outline: 1px solid rgba(255, 255, 255, 0.0);
+  filter: drop-shadow(1px 1px 2px rgba(34, 134, 246, 0));
+
+  &:hover{
+    outline: 1px solid rgba(34, 133, 245, 0.3);
+    transition: variables.$hover-transition-duration;
+    filter: drop-shadow(1px 1px 2px rgba(34, 133, 245, 0.6));
+  }
 }
 
 .unskew_background::before {
   position: absolute;
-  top: 0;
+  top: -5px;
   left: -50px;
   width: 122%;
   height: 100%;
   content: "";
+  scale: 1.15;
   transform: skew(20deg);
   transform-origin: top left;
   background-image: var(--img_url);
   background-repeat: no-repeat;
-  background-position: center;
+  background-position: top;
   background-size: cover;
+  transition: variables.$hover-transition-duration;
+}
+
+.unskew_background:hover:before {
+  scale: 1;
+  top: 0;
+  opacity: 0.5;
+}
+
+.category-list-item:hover {
+  .category-list-item-label {
+    bottom: 34px;
+    font-size: 1.4rem;
+    transition: variables.$hover-transition-duration;
+    //transform: translateX(-47px);
+    filter: drop-shadow(2px 2px 1px rgb(34, 134, 246));
+  }
 }
 
 
