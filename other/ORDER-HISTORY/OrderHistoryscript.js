@@ -16,13 +16,18 @@ $(document).ready(function () {
     var filteredData = [];
     for (var i = 0; i < data.length; i++) {
 
-      var product_name = data[i].product_name.toLowerCase();
+      var order_id = data[i].order_id;
+      var customer_id = data[i].customer_id;
       var order_date = data[i].order_date;
       var total_amount = data[i].total_amount;
+      var Payment_status = data[i].Payment_status.toLowerCase();
+      var shipping_address = data[i].shipping_address.toLowerCase();
+      var order_status = data[i].order_status.toLowerCase();
+      // join the data to search for the value how? @pasan
       if (
-          product_name.includes(value) ||
-          total_amount.includes(value) ||
-          order_date.includes(value)
+        product_name.includes(value) ||
+        total_amount.includes(value) ||
+        order_date.includes(value)
       ) {
         filteredData.push(data[i]);
       }
@@ -35,20 +40,24 @@ $(document).ready(function () {
     var table = document.getElementById("myTable");
     table.innerHTML = `
             <tr class="table-row">
-             
-                <th></th>
-                <th class="table-cell">PRODUCT</th>
-                <th class="table-cell">ORDER DATE</th>
-                <th class="table-cell">AMOUNT</th>
+                <th class="table-cell">orderId</th>
+                <th class="table-cell">ProductName</th>
+                <th class="table-cell">orderDate</th>
+                <th class="table-cell">totalAmount</th>
+                <th class="table-cell">paymentStatus</th>
+                <th class="table-cell">shipping add</th>
+                <th class="table-cell">orderStatus</th>
             </tr>`;
     for (var i = 0; i < data.length; i++) {
       var row = `
                 <tr class="table-row">
-               
-                    <td class="table-cell">${data[i].product_image_url}</td>
+                    <td class="table-cell">${data[i].order_id}</td>
                     <td class="table-cell">${data[i].product_name}</td>
                     <td class="table-cell">${data[i].order_date}</td>
                     <td class="table-cell">${data[i].total_amount}</td>
+                    <td class="table-cell">${data[i].Payment_status}</td>
+                    <td class="table-cell">${data[i].shipping_address}</td>
+                    <td class="table-cell">${data[i].order_status}</td>
                 </tr>`;
       table.innerHTML += row;
     }
