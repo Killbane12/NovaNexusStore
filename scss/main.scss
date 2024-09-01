@@ -220,8 +220,8 @@ body {
   &-section {
     display: flex;
     flex-direction: column;
-    gap: 20px;
     transition: variables.$transition-base;
+    gap: 20px;
     //animation: variables.$animate-category-row;
 
     .row1 {
@@ -618,7 +618,7 @@ body {
   }
 }
 
-@keyframes fadeSlideUp {
+@keyframes fadeSlideUpx10 {
   from {
     transform: translateY(100%);
     opacity: 0;
@@ -649,9 +649,10 @@ body {
 @media screen and (min-width: 1500px) {
   .category-list {
     &-row {
-      gap: 2dvw;
       transition: variables.$transition-base;
+      gap: 2dvw;
     }
+
     &-item {
       width: 250px;
       height: 135px;

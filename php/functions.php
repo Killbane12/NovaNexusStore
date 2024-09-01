@@ -1,27 +1,29 @@
-
 <!-- FETCH CATEGORIES FUNCTION ------------------------>
 
 <?php
-function fetchCategories($conn) {
+function fetchCategories($conn)
+{
   $categories = array();
   $sql = "SELECT category_id, category_name FROM Category ORDER BY category_name";
   $result = $conn->query($sql);
 
   if ($result->num_rows > 0) {
-    while($row = $result->fetch_assoc()) {
+    while ($row = $result->fetch_assoc()) {
       $categories[] = $row;
     }
   }
 
   return $categories;
 }
+
 ?>
 
 
 <!-- FETCH FEATURED PRODUCTS FUNCTION ------------------------>
 
 <?php
-function fetchFeaturedProducts($conn) {
+function fetchFeaturedProducts($conn)
+{
   $featuredProducts = array();
   $sql = "SELECT p.product_id, p.product_name, p.brand, p.model, p.price, p.image, p.discount, c.category_name
             FROM Product p
@@ -31,13 +33,14 @@ function fetchFeaturedProducts($conn) {
   $result = $conn->query($sql);
 
   if ($result->num_rows > 0) {
-    while($row = $result->fetch_assoc()) {
+    while ($row = $result->fetch_assoc()) {
       $featuredProducts[] = $row;
     }
   }
 
   return $featuredProducts;
 }
+
 ?>
 
 <!-- GENERATE PRODUCTS FUNCTION ------------------------>
@@ -95,6 +98,7 @@ function generateProductItemHTML($product): string
 
   return $html;
 }
+
 ?>
 
 

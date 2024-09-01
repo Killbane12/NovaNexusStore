@@ -117,14 +117,14 @@
   box-sizing: border-box;
   height: 45px;
   border: 2px solid rgba(255, 255, 255, 0.2);
-  background-color: #0e1c2b;
+  background-color: #0E1C2B;
 }
 .product-details-actions .quantity-control button {
   display: flex;
-  width: 23px;
-  justify-content: center;
   align-content: center;
   flex-wrap: wrap;
+  justify-content: center;
+  width: 23px;
   padding: 7px 10px;
   cursor: pointer;
   color: #E9E9EB;
@@ -140,7 +140,7 @@
   border-right: 2px solid rgba(255, 255, 255, 0.2);
   border-left: 2px solid rgba(255, 255, 255, 0.2);
   outline: none;
-  background-color: #25303b;
+  background-color: #25303B;
 }
 .product-details-actions .quantity-control input::-webkit-outer-spin-button, .product-details-actions .quantity-control input::-webkit-inner-spin-button {
   display: none;

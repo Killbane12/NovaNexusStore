@@ -49,6 +49,55 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 
+// ================================================
+// Other Scripts
+// ================================================
+
+// function showDropdownMenu() {
+//   let userNameLabel = document.getElementById("userNameLabel")
+//   let userOptionsDiv = document.getElementById('userOptionsDiv');
+//
+//   userNameLabel.addEventListener('click', function () {
+//     userOptionsDiv.style.display = 'flex';
+//   });
+//   return false;
+// }
+
+document.addEventListener('DOMContentLoaded', function () {
+  let userNameLabel = document.getElementById("userNameLabel")
+  let userNameLabelWrapper = document.getElementById('userNameLabelWrapper');
+  let userOptionsDiv = document.getElementById('userOptionsDiv');
+
+  userNameLabel.style.cursor = 'pointer';
+
+  userNameLabel.addEventListener('click', function () {
+    window.location.href = "profile";
+  })
+
+  userNameLabel.addEventListener('mouseover', function () {
+    userOptionsDiv.style.display = 'flex';
+    userOptionsDiv.style.animation = 'fadeSlideDownx1 0.25s ease';
+  });
+
+  userNameLabelWrapper.addEventListener('mouseleave', function () {
+    userOptionsDiv.style.display = 'none';
+  });
+
+  // if (userOptionsDiv.style.display === 'flex') {
+  //   userNameLabelWrapper.addEventListener('mouseenter', function () {
+  //     userOptionsDiv.style.display = 'flex';
+  //   });
+  // }
+
+  userOptionsDiv.addEventListener('mouseenter', function () {
+    userOptionsDiv.style.display = 'flex';
+  });
+
+  userOptionsDiv.addEventListener('mouseleave', function () {
+    userOptionsDiv.style.animation = 'fadeSlideDownx1 reverse 0.25s ease';
+    userOptionsDiv.style.display = 'none';
+  });
+});
 
 
 // document.querySelector('.resize-text').forEach(function(){
