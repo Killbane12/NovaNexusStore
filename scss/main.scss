@@ -271,7 +271,7 @@ body {
       transform: skew(-20deg);
       //background-position: center;
       //background-size: cover;
-      box-shadow: 5px 5px 13px rgba(127, 127, 127, 0.2);
+      box-shadow: 5px 5px 13px rgba(68, 86, 110, 0.2);
     }
 
     &-label {
@@ -279,9 +279,9 @@ body {
       position: absolute;
       z-index: 1;
       text-align: end;
-      width: inherit;
+      width: 200px;
       bottom: 10px;
-      left: -47px;
+      left: -15px;
       color: white;
       filter: drop-shadow(2px 2px 1px rgba(34, 134, 246, 0));
       transition: variables.$hover-transition-duration;
