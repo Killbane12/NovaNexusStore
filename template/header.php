@@ -62,6 +62,11 @@ if ($userLoginLabel === 'LOGIN / REGISTER') {
                     </div>';
 }
 
+if (isset($_GET['search'])) {
+  $searchParam = $_GET['search'];
+} else {
+  $searchParam = '';
+}
 ?>
 
 <header class="header-main" id="headerMain">
@@ -72,15 +77,16 @@ if ($userLoginLabel === 'LOGIN / REGISTER') {
     <nav class="header-nav">
       <ul>
         <li><a href="/compStore">HOME</a></li>
-        <li><a href="#">STORE</a></li>
+        <li><a href="/compStore/storeTesting">STORE</a></li>
         <li><a href="#">CONTACT US</a></li>
       </ul>
     </nav>
     <div class="header-search" id="searchBox">
-      <input class="header-search-textbox" id="searchInput" name="search" placeholder="Search for products" type="text">
-      <button class="header-search-button">
-        <span class="fa-solid fa-magnifying-glass search-icon"></span>
-      </button>
+      <form method="get" action="">
+        <input class="header-search-textbox" id="searchInput" name="search" placeholder="Search for products" type="text" value="<?php echo $searchParam; ?>">
+        <button class="header-search-button">
+          <span class="fa-solid fa-magnifying-glass search-icon"></span>
+        </button>
     </div>
     <div class="user-section" id="userSection">
       <div class="user-section-background"></div>
@@ -104,6 +110,7 @@ if ($userLoginLabel === 'LOGIN / REGISTER') {
           <span class="badge">0</span>
         </span>
           <!--<img alt="Wishlist" src="./img/icons/wishlist-icon.svg">-->
+
         </a>
 
         <a class="user-section-item cart-widget" href="#">

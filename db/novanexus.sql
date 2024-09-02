@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Aug 30, 2024 at 07:07 PM
+-- Generation Time: Sep 03, 2024 at 12:37 AM
 -- Server version: 10.4.28-MariaDB
 -- PHP Version: 8.2.4
 
@@ -16,13 +16,6 @@ SET time_zone = "+00:00";
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
 /*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
 /*!40101 SET NAMES utf8mb4 */;
-
-
-CREATE Database novanexus;
-
---
-
-Use novanexus;
 
 --
 -- Database: `novanexus`
@@ -107,11 +100,20 @@ CREATE TABLE `category` (
 --
 
 INSERT INTO `category` (`category_id`, `category_name`) VALUES
-(2, 'Desktops'),
-(4, 'Keyboards'),
-(1, 'Laptops'),
-(5, 'Mice'),
-(3, 'Monitors');
+(7, 'Cases'),
+(8, 'Fans and Cooling'),
+(5, 'Graphic Cards'),
+(14, 'Headphones'),
+(11, 'Keyboard'),
+(2, 'Laptops'),
+(4, 'Memory'),
+(1, 'Monitors'),
+(3, 'Motherboards'),
+(12, 'Mouse'),
+(6, 'Power Supply'),
+(10, 'Storage'),
+(9, 'UPS and Surge Protection'),
+(13, 'Webcams');
 
 -- --------------------------------------------------------
 
@@ -149,6 +151,20 @@ CREATE TABLE `featured_items` (
   `product_id` int(11) DEFAULT NULL,
   `last_updated` datetime DEFAULT current_timestamp() ON UPDATE current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `featured_items`
+--
+
+INSERT INTO `featured_items` (`Featured_id`, `product_id`, `last_updated`) VALUES
+(1, 1, '2024-08-31 17:21:03'),
+(2, 2, '2024-08-31 17:21:16'),
+(3, 3, '2024-08-31 17:21:21'),
+(4, 4, '2024-08-31 17:21:23'),
+(5, 5, '2024-08-31 17:21:34'),
+(6, 6, '2024-08-31 17:21:38'),
+(7, 7, '2024-08-31 17:21:40'),
+(8, 8, '2024-08-31 17:21:43');
 
 -- --------------------------------------------------------
 
@@ -215,7 +231,7 @@ CREATE TABLE `product` (
   `other_details` text DEFAULT NULL,
   `stock_status` enum('In Stock','Out of Stock','On Sale') DEFAULT 'In Stock',
   `date_added` datetime DEFAULT current_timestamp(),
-  `discount` decimal(5,2) DEFAULT 0.00,
+  `discount` int(11) DEFAULT 0,
   `category_id` int(11) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
@@ -224,9 +240,15 @@ CREATE TABLE `product` (
 --
 
 INSERT INTO `product` (`product_id`, `product_name`, `brand`, `model`, `keywords`, `price`, `origin`, `image`, `other_details`, `stock_status`, `date_added`, `discount`, `category_id`) VALUES
-(1, 'Gaming Laptop', 'BrandA', 'ModelX', 'peripheral', 999.99, 'USA', 'laptop.jpg', NULL, 'In Stock', '2024-08-27 20:19:41', 0.00, 1),
-(2, 'Office Desktop', 'BrandB', 'ModelY', 'peripheral', 599.99, 'China', 'desktop.jpg', NULL, 'On Sale', '2024-08-27 20:19:41', 0.00, 2),
-(3, '4K Monitor', 'BrandC', 'ModelZ', 'peripheral', 299.99, 'Korea', 'monitor.jpg', NULL, 'In Stock', '2024-08-27 20:19:41', 0.00, 3);
+(1, 'Genius HS-M910BT Wireless Earbuds', 'Genius', 'HS-M910BT', 'headphone,wireless,earbuds', 5200.00, 'China', '001-HEADPHONE.png', 'Bluetooth 5.0, 6 hours playtime', 'In Stock', '2024-08-31 17:20:38', 20, 14),
+(2, 'Genius GX Speed P100 Gaming Mouse Pad', 'Genius', 'GX Speed P100', 'mouse,pad,gaming', 1950.00, 'China', '002-MOUSE.png', 'Large size, non-slip base', 'In Stock', '2024-08-31 17:20:38', 5, 12),
+(3, 'Micropack CCH-01 Athena Gaming Chair', 'Micropack', 'CCH-01 Athena', 'chair,gaming', 59000.00, 'China', '003-CASING.png', 'Ergonomic design, adjustable armrests', 'In Stock', '2024-08-31 17:20:38', 8, 7),
+(4, 'Gigabyte Z790 Aorus Elite AX ATX Motherboard', 'Gigabyte', 'Z790 Aorus Elite AX', 'motherboard,atx', 159500.00, 'Taiwan', '004-MOTHERBOARD.png', 'DDR5, PCIe 5.0, Wi-Fi 6E', 'In Stock', '2024-08-31 17:20:38', 10, 3),
+(5, 'MSI Modern 15 B12M (12th Gen Core i5) Windows 11 Pro Business Laptop', 'MSI', 'Modern 15 B12M', 'laptop,business', 225000.00, 'Taiwan', '005-LAPTOPS.png', '15.6\" FHD, 16GB RAM, 512GB SSD', 'In Stock', '2024-08-31 17:20:38', 12, 2),
+(6, 'ASUS VA27EHF 27\" IPS 100HZ Frameless Monitor', 'ASUS', 'VA27EHF', 'monitor,ips,frameless', 44500.00, 'Taiwan', '006-MONITORS.png', '1920x1080, 1ms MPRT', 'On Sale', '2024-08-31 17:20:38', 0, 1),
+(7, 'Gigabyte AORUS GeForce RTX 4060 Ti Elite 8G Graphics Card', 'Gigabyte', 'AORUS GeForce RTX 4060 Ti Elite', 'gpu,graphics card', 116000.00, 'Taiwan', '007-GRAPHIC-CARDS.png', '8GB GDDR6, Ray Tracing', 'On Sale', '2024-08-31 17:20:38', NULL, 5),
+(8, 'Gigabyte G32QC 32\" Curved 2K QC 170Hz Gaming Monitor', 'Gigabyte', 'G32QC', 'monitor,curved,gaming', 135900.00, 'Taiwan', '008-MONITORS.png', '2560x1440, 1ms MPRT, FreeSync Premium', 'In Stock', '2024-08-31 17:20:38', 6, 1),
+(9, 'North BAYOU m80 22”-32” Gas-Strut Partition Rail Dual Mount', 'NORTH BAYOU', 'Gas-struct partition rail dual mount', 'peripheral', 23500.00, NULL, '009-MONITOR.png', NULL, 'In Stock', '2024-09-03 04:04:25', 5, 1);
 
 -- --------------------------------------------------------
 
@@ -412,7 +434,7 @@ ALTER TABLE `cart_item`
 -- AUTO_INCREMENT for table `category`
 --
 ALTER TABLE `category`
-  MODIFY `category_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `category_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT for table `customer`
@@ -424,7 +446,7 @@ ALTER TABLE `customer`
 -- AUTO_INCREMENT for table `featured_items`
 --
 ALTER TABLE `featured_items`
-  MODIFY `Featured_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `Featured_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `orders`
@@ -442,7 +464,7 @@ ALTER TABLE `order_item`
 -- AUTO_INCREMENT for table `product`
 --
 ALTER TABLE `product`
-  MODIFY `product_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `product_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `review`

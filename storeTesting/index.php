@@ -77,7 +77,15 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
 
       <!-- Product Items section -->
       <div class="store-products">
-        <?php generateProducts($conn, $_GET['search'] ?? ''); ?>
+        <?php
+//        if (isset($_GET['stock']) || isset($_GET['brand']) || isset($_GET['min']) || isset($_GET['max']) ) {
+
+//          generateFilteredProducts($conn);
+//        }
+//        generateProducts($conn, $_GET['search'] ?? '');
+        generateFilteredProducts($conn);
+//          echo '<h1>'.$_GET['search'].'</h1>'
+        ?>
       </div>
     </div>
   </div>
