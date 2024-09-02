@@ -1,0 +1,218 @@
+@use "variables";
+
+.section-wrapper {
+  padding: 0 calc((100% - 1300px) / 2);
+
+  .section-store {
+    display: flex;
+    flex-wrap: wrap;
+
+    .store-sitemap {
+      margin-left: calc(((100% - 1300px) / 2) - -30%);
+      font-size: 14px;
+      width: 100%;
+      padding: 20px 0;
+      color: rgba(255, 255, 255, 0.6);
+      gap: 5px;
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-start;
+
+      a {
+        text-decoration: none;
+        color: #FFFFFF;
+
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+
+      //&::before {
+      //  font-weight: bold;
+      //  content: "You are here: ";
+      //}
+    }
+
+    .store-content {
+      display: flex;
+      width: 100%;
+
+      .store-sidebar {
+        display: flex;
+        align-items: flex-start;
+        flex: 0 0 25%;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        max-width: 25%;
+        margin-right: 20px;
+        padding: 20px;
+        border-right: 1px solid #E6E6E680;
+        background-color: #0F141C;
+        gap: 15px;
+
+        .sidebar-section {
+          width: 100%;
+          padding: 0 0 35px 0;
+          border-bottom: solid 1px #FFFFFF80;
+
+          input[type="checkbox"] {
+            width: 1.3rem;
+            height: 1.3rem;
+            transition: variables.$hover-transition-duration;
+            accent-color: rgb(32 131 255);
+            box-shadow: none;
+            filter: brightness(0.8);
+
+            &:hover {
+              outline: transparent;
+              border: none;
+            }
+          }
+
+
+          .checkbox_item {
+            display: flex;
+            align-items: center;
+            flex-direction: row;
+            flex-wrap: nowrap;
+            justify-content: flex-start;
+
+            &:hover {
+              cursor: pointer;
+
+              input[type="checkbox"] {
+                filter: brightness(1.5);
+                box-shadow: 0px 0px 3px 1px rgb(32 131 255);
+              }
+            }
+
+            .filter-item-label:hover {
+              cursor: pointer;
+            }
+          }
+
+          .sidebar-filter-fields {
+            display: flex;
+            align-items: flex-end;
+            flex-direction: column;
+            width: 75%;
+            margin: 0px auto;
+
+            .price-range-field {
+              display: flex;
+              align-items: center;
+              flex-direction: row;
+              flex-wrap: wrap;
+              justify-content: space-between;
+              width: 100%;
+              height: 30px;
+              margin: 16px 0;
+
+              &-single {
+                display: flex;
+                align-items: center;
+                flex: 0 1 45%;
+                flex-direction: row;
+                justify-content: space-between;
+                width: 36%;
+                height: inherit;
+                gap: 5px;
+              }
+
+              input {
+                width: 100%;
+                height: inherit;
+                padding: 0;
+                transition: variables.$hover-transition-duration;
+                text-align: center;
+                color: variables.$text-color;
+                border: 1px solid rgb(32 131 255 / 51%);
+                outline: none;
+                outline: none;
+                background-color: rgba(31, 132, 255, 0.12);
+
+                &::-webkit-outer-spin-button,
+                &::-webkit-inner-spin-button { // To hide the number changing spinner in number input
+                  display: none;
+                  margin: 0;
+                }
+
+                &:hover {
+                  border: 1px solid rgba(32, 131, 255, 0.7);
+                  background-color: rgba(31, 132, 255, 0.04);
+                }
+              }
+            }
+          }
+
+          .price-range {
+            button {
+              width: 30%;
+              height: 30px;
+              transition: variables.$hover-transition-duration;
+              text-align: center;
+              border: 1px solid rgba(32, 131, 255, 0.51);
+              outline: none;
+              background-color: unset;
+              box-shadow: 0px 0px 2px rgba(32, 131, 255, 1.51);
+
+              &:hover {
+                cursor: pointer;
+                background-color: rgba(32, 131, 255, 0.51);
+                box-shadow: 0 0 10px rgba(32, 131, 255, 1.51);
+              }
+            }
+
+          }
+
+          .stock-checkboxes, .brand-checkboxes {
+            align-items: flex-start;
+            gap: 15px;
+
+            input {
+              margin-right: 10px;
+            }
+          }
+
+          .brand-checkboxes {
+            form {
+              display: flex;
+              flex-direction: column;
+              gap: 15px;
+            }
+          }
+        }
+
+        h3 {
+          font-size: 18px;
+          margin-bottom: 15px;
+          color: #333333;
+        }
+
+
+      }
+
+      .store-products {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-evenly;
+        max-width: 1300px;
+        margin: 0 auto;
+        gap: 20px;
+
+        /* Product item styles should be here if needed */
+      }
+
+      //.store-products {
+      //  flex: 0 0 75%;
+      //  max-width: 75%;
+      //  display: flex;
+      //  flex-wrap: wrap;
+      //  justify-content: flex-start;
+      //
+      //  /* Product item styles should be here if needed */
+      //}
+    }
+  }
+}

@@ -1,0 +1,167 @@
+.section-wrapper {
+  padding: 0 calc((100% - 1300px) / 2);
+}
+.section-wrapper .section-store {
+  display: flex;
+  flex-wrap: wrap;
+}
+.section-wrapper .section-store .store-sitemap {
+  margin-left: calc((100% - 1300px) / 2 + 30%);
+  font-size: 14px;
+  width: 100%;
+  padding: 20px 0;
+  color: rgba(255, 255, 255, 0.6);
+  gap: 5px;
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+}
+.section-wrapper .section-store .store-sitemap a {
+  text-decoration: none;
+  color: #FFFFFF;
+}
+.section-wrapper .section-store .store-sitemap a:hover {
+  text-decoration: underline;
+}
+.section-wrapper .section-store .store-content {
+  display: flex;
+  width: 100%;
+}
+.section-wrapper .section-store .store-content .store-sidebar {
+  display: flex;
+  align-items: flex-start;
+  flex: 0 0 25%;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  max-width: 25%;
+  margin-right: 20px;
+  padding: 20px;
+  border-right: 1px solid rgba(230, 230, 230, 0.5019607843);
+  background-color: #0F141C;
+  gap: 15px;
+}
+.section-wrapper .section-store .store-content .store-sidebar .sidebar-section {
+  width: 100%;
+  padding: 0 0 35px 0;
+  border-bottom: solid 1px rgba(255, 255, 255, 0.5019607843);
+}
+.section-wrapper .section-store .store-content .store-sidebar .sidebar-section input[type=checkbox] {
+  width: 1.3rem;
+  height: 1.3rem;
+  transition: 0.25s ease;
+  accent-color: rgb(32, 131, 255);
+  box-shadow: none;
+  filter: brightness(0.8);
+}
+.section-wrapper .section-store .store-content .store-sidebar .sidebar-section input[type=checkbox]:hover {
+  outline: transparent;
+  border: none;
+}
+.section-wrapper .section-store .store-content .store-sidebar .sidebar-section .checkbox_item {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+}
+.section-wrapper .section-store .store-content .store-sidebar .sidebar-section .checkbox_item:hover {
+  cursor: pointer;
+}
+.section-wrapper .section-store .store-content .store-sidebar .sidebar-section .checkbox_item:hover input[type=checkbox] {
+  filter: brightness(1.5);
+  box-shadow: 0px 0px 3px 1px rgb(32, 131, 255);
+}
+.section-wrapper .section-store .store-content .store-sidebar .sidebar-section .checkbox_item .filter-item-label:hover {
+  cursor: pointer;
+}
+.section-wrapper .section-store .store-content .store-sidebar .sidebar-section .sidebar-filter-fields {
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column;
+  width: 75%;
+  margin: 0px auto;
+}
+.section-wrapper .section-store .store-content .store-sidebar .sidebar-section .sidebar-filter-fields .price-range-field {
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  width: 100%;
+  height: 30px;
+  margin: 16px 0;
+}
+.section-wrapper .section-store .store-content .store-sidebar .sidebar-section .sidebar-filter-fields .price-range-field-single {
+  display: flex;
+  align-items: center;
+  flex: 0 1 45%;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 36%;
+  height: inherit;
+  gap: 5px;
+}
+.section-wrapper .section-store .store-content .store-sidebar .sidebar-section .sidebar-filter-fields .price-range-field input {
+  width: 100%;
+  height: inherit;
+  padding: 0;
+  transition: 0.25s ease;
+  text-align: center;
+  color: #E9E9EB;
+  border: 1px solid rgba(32, 131, 255, 0.51);
+  outline: none;
+  outline: none;
+  background-color: rgba(31, 132, 255, 0.12);
+}
+.section-wrapper .section-store .store-content .store-sidebar .sidebar-section .sidebar-filter-fields .price-range-field input::-webkit-outer-spin-button, .section-wrapper .section-store .store-content .store-sidebar .sidebar-section .sidebar-filter-fields .price-range-field input::-webkit-inner-spin-button {
+  display: none;
+  margin: 0;
+}
+.section-wrapper .section-store .store-content .store-sidebar .sidebar-section .sidebar-filter-fields .price-range-field input:hover {
+  border: 1px solid rgba(32, 131, 255, 0.7);
+  background-color: rgba(31, 132, 255, 0.04);
+}
+.section-wrapper .section-store .store-content .store-sidebar .sidebar-section .price-range button {
+  width: 30%;
+  height: 30px;
+  transition: 0.25s ease;
+  text-align: center;
+  border: 1px solid rgba(32, 131, 255, 0.51);
+  outline: none;
+  background-color: unset;
+  box-shadow: 0px 0px 2px rgb(32, 131, 255);
+}
+.section-wrapper .section-store .store-content .store-sidebar .sidebar-section .price-range button:hover {
+  cursor: pointer;
+  background-color: rgba(32, 131, 255, 0.51);
+  box-shadow: 0 0 10px rgb(32, 131, 255);
+}
+.section-wrapper .section-store .store-content .store-sidebar .sidebar-section .stock-checkboxes, .section-wrapper .section-store .store-content .store-sidebar .sidebar-section .brand-checkboxes {
+  align-items: flex-start;
+  gap: 15px;
+}
+.section-wrapper .section-store .store-content .store-sidebar .sidebar-section .stock-checkboxes input, .section-wrapper .section-store .store-content .store-sidebar .sidebar-section .brand-checkboxes input {
+  margin-right: 10px;
+}
+.section-wrapper .section-store .store-content .store-sidebar .sidebar-section .brand-checkboxes form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.section-wrapper .section-store .store-content .store-sidebar h3 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #333333;
+}
+.section-wrapper .section-store .store-content .store-products {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  max-width: 1300px;
+  margin: 0 auto;
+  gap: 20px;
+  /* Product item styles should be here if needed */
+}
+
+/*# sourceMappingURL=storeTest.css.map */
