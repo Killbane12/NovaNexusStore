@@ -138,22 +138,48 @@ body {
     border-bottom: variables.$header-section-border;
     border-left: variables.$header-section-border;
 
+
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    input:-webkit-autofill:active{
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: #ffffff;
+      //-webkit-text-size-adjust: none;
+      //transition: background-color 5000s ease-in-out 0s;
+      box-shadow: inset 0 0 100px 100px variables.$header-bg-color;
+    }
+
     &-textbox {
       font-size: medium;
       box-sizing: border-box;
       width: 75%;
       height: inherit;
-      padding: 0 0 0 40px;
+      //padding: 0 0 0 40px;
       //border-radius: 5px 0 0 5px;
       transition: variables.$transition-base;
       color: variables.$text-color;
       border: unset;
+      text-align: center;
       background-color: variables.$header-bg-color;
+
+      &::placeholder{
+        transition: variables.$hover-transition-duration;
+        //transform: translateX(40px);
+        //left: 40px;
+      }
     }
 
     &-textbox:hover {
       transition: variables.$transition-base;
       background-color: variables.$header-bg-color-hover;
+      //padding: 0;
+
+      &::placeholder {
+        color: variables.$text-color-hover;
+        margin: 0 auto;
+        //transform: translateX(0px);
+      }
     }
 
     &-button {
@@ -220,9 +246,9 @@ body {
 
     }
 
-    .user-section-item-wrapper:hover ~ .user-dropdown-menu-options {
-      background-color: red;
-    }
+    //.user-section-item-wrapper:hover ~ .user-dropdown-menu-options {
+    //  background-color: red;
+    //}
 
     &-item {
       font-size: variables.$heading-font-size;

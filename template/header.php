@@ -1,4 +1,5 @@
 <?php
+
 if (isset($_SESSION['customer_id']) && $_SESSION['customer_id'] == !'') {
   $userLoginLabel = 'MY ACCOUNT';
 
@@ -19,42 +20,42 @@ if (isset($_SESSION['customer_id']) && $_SESSION['customer_id'] == !'') {
 
 $userOptions2 = '';
 
-if ($userLoginLabel == 'LOGIN / REGISTER') {
+if ($userLoginLabel === 'LOGIN / REGISTER') {
   $userOptions = '<div class="user-section-item-wrapper">
-                    <a class="user-section-item" href="login">
+                    <a class="user-section-item" href="/compstore/login">
                         <span>' . $userLoginLabel . '</span>
                     </a>
                   </div>';
 } else {
   $userOptions = '<div class="user-section-item-wrapper user-dropdown-menu" id="userNameLabelWrapper">
-                    <button class="user-section-item" id="userNameLabel">
+                    <a class="user-section-item" id="userNameLabel">
                         <span>' . $userLoginLabel . '</span>
-                    </button>
+                    </a>
                   </div>';
 
   $userOptions2 = '<div class="user-dropdown-menu-options" id="userOptionsDiv">
                         <div class="dropdown-option option-profile">
-                            <a class="user-dropdown-item" href="profile">
+                            <a class="user-dropdown-item" href="/compstore/profile">
                                 <i class="fa-solid fa-user"></i><span>Profile</span>
                             </a>
                         </div>
                         <div class="dropdown-option option-profile">
-                            <a class="user-dropdown-item" href="orders">
+                            <a class="user-dropdown-item" href="/compstore/orders">
                                 <i class="fa-solid fa-basket-shopping"></i><span>Orders</span>
                             </a>
                         </div>
                         <div class="dropdown-option option-profile">
-                            <a class="user-dropdown-item" href="cart">
+                            <a class="user-dropdown-item" href="/compstore/cart">
                                 <i class="fa-solid fa-cart-shopping"></i><span>View Cart</span>
                             </a>
                         </div>
                         <div class="dropdown-option option-profile">
-                            <a class="user-dropdown-item" href="wishlist">
+                            <a class="user-dropdown-item" href="/compstore/wishlist">
                                 <i class="fa-solid fa-heart"></i><span>Wishlist</span>
                             </a>
                         </div>
                         <div class="dropdown-option option-profile">
-                            <a class="user-dropdown-item" href="logout">
+                            <a class="user-dropdown-item" href="/compstore/logout">
                                 <i class="fa-solid fa-right-from-bracket"></i><span>Logout</span>
                             </a>
                         </div>
