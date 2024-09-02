@@ -51,6 +51,7 @@ $(document).ready(function () {
    * @param {Array} data - The data to populate the table with.
    */
   function buildTable(data) {
+
     // Get the table element
     const table = document.getElementById("myTable");
 
