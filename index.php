@@ -1,4 +1,6 @@
 <?php
+define("ROOT",$_SERVER['DOCUMENT_ROOT'].'/compstore');
+
 global $conn;
 session_start();
 require_once './php/db_connection.php';
@@ -20,17 +22,18 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
   <title>NovaNexus Technologies Sri Lanka | Upgrade Your World</title>
 
   <!-- CSS LINKS      ------------------------------------------------------>
-  <link href="./css/style-boilerplate.css" rel="stylesheet">
-  <link href="./css/style.css" rel="stylesheet">
-  <link href="./css/header.css" rel="stylesheet">
-  <link href="./css/footer.css" rel="stylesheet">
-  <link href="./css/main.css" rel="stylesheet">
+  <link href="/compstore/css/style-boilerplate.css" rel="stylesheet">
+  <link href="/compstore/css/style.css" rel="stylesheet">
+  <link href="/compstore/css/header.css" rel="stylesheet">
+  <link href="/compstore/css/footer.css" rel="stylesheet">
+  <link href="/compstore/css/main.css" rel="stylesheet">
+  <link href="/compstore/css/productItem.css" rel="stylesheet">
 
   <!-- JavaScript Links     ------------------------------------------------>
-  <script crossorigin="anonymous" src="./js/http_kit.fontawesome.com_dc6cb5dd0e.js"></script>
-  <script src="./js/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+  <script crossorigin="anonymous" src="/compstore/js/http_kit.fontawesome.com_dc6cb5dd0e.js"></script>
+  <script src="/compstore/js/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
           crossorigin="anonymous"></script>
-  <script src="./js/app.js"></script>
+  <script src="/compstore/js/app.js"></script>
 
   <!-- Boilerplate content  ------------------------------------------------>
   <meta content="" name="description">
@@ -40,24 +43,24 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
   <meta content="" property="og:image">
   <meta content="" property="og:image:alt">
 
-  <link href="./favicon.ico" rel="icon" sizes="any">
-  <link href="./icon.png" rel="icon" type="image/svg+xml">
-  <link href="./icon.png" rel="apple-touch-icon">
+  <link href="/compstore/favicon.ico" rel="icon" sizes="any">
+  <link href="/compstore/icon.png" rel="icon" type="image/svg+xml">
+  <link href="/compstore/icon.png" rel="apple-touch-icon">
 
-  <link href="./site.webmanifest" rel="manifest">
+  <link href="/compstore/site.webmanifest" rel="manifest">
   <meta content="#000000" name="theme-color">
   <!--End of Boilerplate content  ------------------------------------------>
 
-  <style>
-    .header {
-      /*padding:0 2%;*/
+  <style>.featured-list-item {
+      width: calc(25% - 20px);
     }
   </style>
+
 </head>
 
 <body>
 <!-- HEADER INCLUSION     ------------------------------------------------>
-<?php include './template/header.php'; ?>
+<?php include ROOT.'/template/header.php'; ?>
 
 <!-- CAROUSEL SECTION     ------------------------------------------------>
 <div class="section-carousel">
