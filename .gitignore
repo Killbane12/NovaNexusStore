@@ -88,3 +88,7 @@ dist
 .cache
 /store - Copy/
 other
+/scss/main-copy.scss
+/css/main-copy.css
+/#untracked/
+/css/main-copy.css.map

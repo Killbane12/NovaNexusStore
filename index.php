@@ -52,7 +52,8 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
   <!--End of Boilerplate content  ------------------------------------------>
 
   <style>.featured-list-item {
-      width: calc(25% - 20px);
+      /* DO NOT DELETE THIS STYLE */
+      width: calc(25% - 20px) !important;
     }
   </style>
 
