@@ -66,7 +66,7 @@ if ($userLoginLabel == 'LOGIN / REGISTER') {
 <header class="header-main" id="headerMain">
   <div class="header" id="headerInner">
     <div class="header-logo" id="headerLogoBox">
-      <img alt="logo" class="header-logo-img" src="/compstore/img/placeholder-logo.png">
+      <img class="header-logo-img" src="/compstore/img/novanexus-logo-no-bg.png" alt="NovaNexus Technologies Logo">
     </div>
     <nav class="header-nav">
       <ul>
