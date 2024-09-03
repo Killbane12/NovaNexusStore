@@ -70,10 +70,10 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
     <div class="carousel-slide active">
       <img alt="Slide 1" src="./img/slide1.jpg">
       <div class="carousel-slide-content">
-        <div class="carousel-slide-content-background"></div>
+        <div class="carousel-slide-content-background active" id="carouselContentBG"></div>
         <div class="carousel-slide-content-text">
-          <h2 class="resize-text">RTX 4090 24G</h2>
-          <p>GIGABYTE</p>
+          <h2 class="resize-text">GEFORCE RTX 4090 24G</h2>
+          <p>ZOTAC GAMING AMP EXTREME AIRO</p>
         </div>
       </div>
     </div>
@@ -82,8 +82,8 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
       <div class="carousel-slide-content">
         <div class="carousel-slide-content-background"></div>
         <div class="carousel-slide-content-text">
-          <h2 class="resize-text">Slide 2 Title</h2>
-          <p>Slide 2 Description</p>
+          <h2 class="resize-text">LOGITECH G305 LIGHTSPEED</h2>
+          <p>Wireless Gaming Mouse</p>
         </div>
       </div>
     </div>
@@ -92,8 +92,8 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
       <div class="carousel-slide-content">
         <div class="carousel-slide-content-background"></div>
         <div class="carousel-slide-content-text">
-          <h2 class="resize-text">Slide 3 Title</h2>
-          <p>Slide 3 Description</p>
+          <h2 class="resize-text">RAZER KRAKEN V3 PRO</h2>
+          <p>THE DEEPEST IMMERSION. UNLEASHED.</p>
         </div>
       </div>
     </div>
@@ -102,8 +102,8 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
       <div class="carousel-slide-content">
         <div class="carousel-slide-content-background"></div>
         <div class="carousel-slide-content-text">
-          <h2 class="resize-text">Slide 4 Title</h2>
-          <p>Slide 4 Description</p>
+          <h2 class="resize-text">DELL G7 15 GAMING LAPTOP</h2>
+          <p>DELL GAMING. UNLEASH YOUR POWER</p>
         </div>
       </div>
     </div>
@@ -146,7 +146,7 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
 
       // Extra items before
       for ($j = 0; $j < $extraItemsPerSide; $j++) {
-        echo "<div class='category-list-item'><div class='category-list-item-background' style='background-color: rgb(50 50 50 / 45%)'></div></div>";
+        echo "<div class='category-list-item'><div class='category-list-item-background' style='background-color: rgb(0 120 255 / 15%)'></div></div>";
       }
 
       // Actual category items
@@ -156,7 +156,7 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
         $imageName = strtolower(str_replace(' ', '_', $categoryName));
         $imagePath = '/compstore/img/catg_' . $imageName . '.jpg';
         echo "
-                    <div class='category-list-item'>
+                    <div class='category-list-item' id='catListItem' value='$categoryName' onclick='window.location.href=\"./storeTesting?search=$categoryName\"'>
                         <div class='category-list-item-background unskew_background' style='--img_url: url($imagePath)'></div>
                         <span class='category-list-item-label'>{$categoryName}</span>
                     </div>";
@@ -164,7 +164,7 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
 
       // Extra items after
       for ($j = 0; $j < $extraItemsPerSide; $j++) {
-        echo "<div class='category-list-item'><div class='category-list-item-background' style='background-color: rgb(50 50 50 / 45%)'></div></div>";
+        echo "<div class='category-list-item'><div class='category-list-item-background' style='background-color: rgb(0 120 255 / 15%)'></div></div>";
       }
 
       echo "</div>";

@@ -63,6 +63,7 @@ body {
   transform: skew(-25deg);
   transform-origin: center;
   background-color: #1A1A1A;
+  --carousel_bg: url(../img/slide-content-bg1.jpg);
 }
 .carousel-slide-content-background::before {
   position: absolute;
@@ -73,18 +74,31 @@ body {
   /* z-index: -1; */
   transform: skew(25deg);
   transform-origin: initial;
-  background-image: url(../img/slide1.jpg);
+  background-image: var(--carousel_bg);
   background-repeat: no-repeat;
   background-position: center;
+  box-shadow: inset -40px 15px 96px 12px #373737;
+  filter: brightness(0.8);
+}
+.carousel-slide-content-text {
+  margin-left: 15%;
+}
+.carousel-slide-content-text p {
+  margin-left: -10%;
 }
 .carousel-slide img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: brightness(0.7);
 }
 
 .carousel-slide.active {
   opacity: 1;
+}
+
+.carousel-slide-content-background.active {
+  display: block;
 }
 
 .carousel-indicators {
@@ -218,35 +232,35 @@ body {
   width: 100%;
   height: 100%;
   transform: skew(-20deg);
-  box-shadow: 5px 5px 13px rgba(68, 86, 110, 0.2);
+  box-shadow: 5px 5px 13px rgba(34, 134, 246, 0.1);
 }
 .category-list-item-label {
   font-weight: bold;
   position: absolute;
   z-index: 1;
-  text-align: end;
-  width: 200px;
   bottom: 10px;
   left: -15px;
+  width: 200px;
+  transition: 0.25s ease;
+  text-align: end;
   color: white;
   filter: drop-shadow(2px 2px 1px rgba(34, 134, 246, 0));
-  transition: 0.25s ease;
 }
 .category-list-item:hover {
   cursor: pointer;
 }
 
 .unskew_background {
-  pointer-events: auto;
-  --img_url: url(../img/slide1.jpg);
   transition: 0.25s ease;
-  background-color: black;
+  pointer-events: auto;
   outline: 1px solid rgba(255, 255, 255, 0);
+  background-color: black;
+  --img_url: url(../img/slide1.jpg);
   filter: drop-shadow(1px 1px 2px rgba(34, 134, 246, 0));
 }
 .unskew_background:hover {
-  outline: 1px solid rgba(34, 133, 245, 0.3);
   transition: 0.25s ease;
+  outline: 1px solid rgba(34, 133, 245, 0.3);
   filter: drop-shadow(2px 2px 6px rgba(34, 133, 245, 0.6));
 }
 
@@ -257,25 +271,25 @@ body {
   width: 122%;
   height: 100%;
   content: "";
-  scale: 1.15;
+  transition: 0.25s ease;
   transform: skew(20deg);
   transform-origin: top left;
   background-image: var(--img_url);
   background-repeat: no-repeat;
   background-position: top;
   background-size: cover;
-  transition: 0.25s ease;
+  scale: 1.15;
 }
 
 .unskew_background:hover:before {
-  scale: 1;
   top: 0;
   opacity: 0.5;
+  scale: 1;
 }
 
 .category-list-item:hover .category-list-item-label {
-  bottom: 34px;
   font-size: 1.4rem;
+  bottom: 34px;
   transition: 0.25s ease;
   filter: drop-shadow(2px 2px 1px rgb(34, 134, 246));
 }
