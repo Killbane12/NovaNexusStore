@@ -1,13 +1,16 @@
 <?php
+define("ROOT",$_SERVER['DOCUMENT_ROOT'].'/compstore');
+
+global $conn;
 session_start();
-require_once './php/db_connection.php'; // Assuming you have a file for database connection
-require_once './php/functions.php'; // Include the file with our new functions
+//require_once './php/db_connection.php';
+//require_once './php/functions.php';
 
 if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
   $_SESSION['customer_id'] = '';
-  echo '<script>alert("Not logged in");</script>';
+  echo '<script>console.log("Not logged in");</script>';
 } else {
-  echo "<script>alert('You are logged in as " . $_SESSION['customer_id'] . "!');</script>";
+  echo "<script>console.log('You are logged in as " . $_SESSION['customer_id'] . "!');</script>";
 }
 ?>
 
@@ -17,17 +20,18 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
 <head>
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1" name="viewport">
-  <title>Product Details</title>
-  <link href="./css/style-boilerplate.css" rel="stylesheet">
-  <link href="./css/style.css" rel="stylesheet">
-  <link href="./css/header.css" rel="stylesheet">
-  <link href="./css/footer.css" rel="stylesheet">
-  <link href="./css/main_details.css" rel="stylesheet">
+  <title>Product Details | NovaNexus Technologies Sri Lanka</title>
+  <link href="/compstore/css/style-boilerplate.css" rel="stylesheet">
+  <link href="/compstore/css/style.css" rel="stylesheet">
+  <link href="/compstore/css/header.css" rel="stylesheet">
+  <link href="/compstore/css/footer.css" rel="stylesheet">
+  <link href="/compstore/css/main_details.css" rel="stylesheet">
 
-  <script crossorigin="anonymous" src="/js/http_kit.fontawesome.com_dc6cb5dd0e.js"></script>
-  <script src="/js/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+  <script crossorigin="anonymous" src="/compstore/js/http_kit.fontawesome.com_dc6cb5dd0e.js"></script>
+  <script src="/compstore/js/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
           crossorigin="anonymous"></script>
-  <script src="./js/details.js"></script>
+  <script src="/compstore/js/details.js"></script>
+  <script src="/compstore/js/app.js"></script>
 
   <meta content="" name="description">
   <meta content="" property="og:title">
@@ -45,7 +49,8 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
 
 </head>
 
-<body>
+<form>
+</form>
 
 <?php include './template/header.php'; ?>
 
