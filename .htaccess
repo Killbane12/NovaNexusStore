@@ -7,5 +7,6 @@ RewriteRule ^root?$ ./ [NC]
 RewriteRule ^/compStore?$ ./index.php [NC]
 RewriteRule ^login?$ login.html [NC]
 RewriteRule ^logout?$ ./php/logout.php [NC]
+RewriteRule ^details?$ ./details.php [NC]
 RewriteRule ^storeTesting?$ ./storeTesting/index.php [NC]
 
