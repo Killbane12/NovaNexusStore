@@ -1,0 +1,239 @@
+@use 'variables';
+
+
+.featured-list-item {
+  overflow: hidden;
+  width: calc(33% - 20px);
+  height: fit-content;
+  transition: box-shadow variables.$hover-transition-duration;
+
+  &:hover {
+    outline: 1px inset rgba(33, 133, 255, 0.2);
+    box-shadow: 0 4px 10px 0px rgba(32, 131, 255, 0.1);
+
+    .hover-options {
+      opacity: 1;
+    }
+
+    .option-1 {
+      transition: variables.$hover-transition-duration;
+      transform: translateY(0);
+      //animation: fadeSlideUp 0.2s ;
+    }
+
+    .quick-options {
+      transition: variables.$hover-transition-duration;
+      transform: translateX(0);
+      //animation: fadeSlideLeft 0.2s;
+    }
+
+    img {
+      scale: 1.008;
+    }
+
+  }
+}
+
+.featured-item-imageBox {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+
+  aspect-ratio: 1 / 1;
+
+  &-img {
+    width: 100%;
+    height: 100%;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  &:hover {
+  }
+}
+
+
+.discount-badge {
+  font-weight: 600;
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  justify-content: center;
+  width: 35px;
+  height: 35px;
+  padding: 10px;
+  color: variables.$color_1;
+  border-radius: 50%;
+  background-color: #ED1515BF;
+}
+
+.hover-options {
+  font-size: x-large;
+  position: absolute;
+  align-items: center;
+  flex-direction: column;
+  transition: opacity 0.3s ease;
+  opacity: 1;
+  background-color: rgba(0, 0, 0, 0.7);
+
+  .add-to-cart {
+    overflow: hidden;
+    width: 100%;
+    height: 50px;
+    padding: 15px;
+    cursor: pointer;
+    color: white;
+    border: none;
+    background-color: variables.$primary-color;
+
+    .add-to-cart-text {
+      font-size: medium;
+      display: flex;
+      align-items: center;
+      flex-direction: column;
+      justify-content: flex-start;
+      width: 100%;
+      height: inherit;
+      margin: -15px 0;
+      cursor: pointer;
+      transition: variables.$hover-transition-duration;
+      transform: translateY(0%);
+
+      span {
+        //margin: 2px 0 0 0;
+        font-size: large;
+        width: inherit;
+        height: inherit;
+        padding: 15px;
+        text-align: center;
+      }
+
+      span:nth-child(2) {
+        font-size: x-large;
+        padding: 12px;
+      }
+    }
+
+    .cart-icon {
+      display: none;
+    }
+  }
+
+  .add-to-cart:hover {
+    .add-to-cart-text {
+      transform: translateY(-100%);
+    }
+
+    .cart-icon {
+      display: block;
+      transform: translateY(0%);
+    }
+
+  }
+
+}
+
+.option-1 {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  transition: variables.$hover-transition-duration;
+  transform: translateY(100%);
+}
+
+.quick-options {
+  top: 0;
+  right: 0;
+  bottom: auto;
+  left: auto;
+  display: flex;
+  flex-direction: column;
+  padding: 20px 10px;
+  transition: variables.$hover-transition-duration;
+  transform: translateX(100%);
+  background-color: rgba(17, 23, 33, 0.9);
+  gap: 25px;
+
+  span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    transition: variables.$hover-transition-duration;
+    color: white;
+
+    &:hover {
+      transition: variables.$hover-transition-duration;
+      color: rgba(255, 255, 255, 0.7);
+    }
+  }
+}
+
+.featured-item-text {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 10px 2px;
+
+  &-name {
+    font-size: medium;
+    display: block;
+    overflow: hidden;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: variables.$hover-transition-duration;
+    text-align: center;
+    text-wrap: pretty;
+    text-overflow: ellipsis;
+    color: #FFFFFF;
+
+    &:hover {
+      transition: variables.$hover-transition-duration;
+      color: rgba(255, 255, 255, 0.7);
+    }
+  }
+
+  &-price {
+    font-family: variables.$sinhalese-font-stack;
+    font-size: medium;
+    display: flex;
+    align-items: center;
+    flex-direction: row;
+    gap: 10px;
+
+    .item-amount {
+      display: flex;
+      align-items: center;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      text-decoration: line-through;
+      color: #FFFFFF80;
+    }
+
+    .item-current-amount {
+      font-size: large;
+      display: flex;
+      align-items: center;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      color: variables.$primary-color;
+      //color: #4CAF50;
+    }
+  }
+}
+
+.price-unit {
+  font-size: 0.9em;
+  margin-right: 2px;
+}

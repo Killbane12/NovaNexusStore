@@ -1,4 +1,6 @@
 <?php
+define("ROOT",$_SERVER['DOCUMENT_ROOT'].'/compstore');
+
 global $conn;
 session_start();
 require_once './php/db_connection.php';
@@ -20,17 +22,18 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
   <title>NovaNexus Technologies Sri Lanka | Upgrade Your World</title>
 
   <!-- CSS LINKS      ------------------------------------------------------>
-  <link href="./css/style-boilerplate.css" rel="stylesheet">
-  <link href="./css/style.css" rel="stylesheet">
-  <link href="./css/header.css" rel="stylesheet">
-  <link href="./css/footer.css" rel="stylesheet">
-  <link href="./css/main.css" rel="stylesheet">
+  <link href="/compstore/css/style-boilerplate.css" rel="stylesheet">
+  <link href="/compstore/css/style.css" rel="stylesheet">
+  <link href="/compstore/css/header.css" rel="stylesheet">
+  <link href="/compstore/css/footer.css" rel="stylesheet">
+  <link href="/compstore/css/main.css" rel="stylesheet">
+  <link href="/compstore/css/productItem.css" rel="stylesheet">
 
   <!-- JavaScript Links     ------------------------------------------------>
-  <script crossorigin="anonymous" src="./js/http_kit.fontawesome.com_dc6cb5dd0e.js"></script>
-  <script src="./js/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+  <script crossorigin="anonymous" src="/compstore/js/http_kit.fontawesome.com_dc6cb5dd0e.js"></script>
+  <script src="/compstore/js/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
           crossorigin="anonymous"></script>
-  <script src="./js/app.js"></script>
+  <script src="/compstore/js/app.js"></script>
 
   <!-- Boilerplate content  ------------------------------------------------>
   <meta content="" name="description">
@@ -40,24 +43,25 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
   <meta content="" property="og:image">
   <meta content="" property="og:image:alt">
 
-  <link href="./favicon.ico" rel="icon" sizes="any">
-  <link href="./icon.png" rel="icon" type="image/svg+xml">
-  <link href="./icon.png" rel="apple-touch-icon">
+  <link href="/compstore/favicon.ico" rel="icon" sizes="any">
+  <link href="/compstore/icon.png" rel="icon" type="image/svg+xml">
+  <link href="/compstore/icon.png" rel="apple-touch-icon">
 
-  <link href="./site.webmanifest" rel="manifest">
+  <link href="/compstore/site.webmanifest" rel="manifest">
   <meta content="#000000" name="theme-color">
   <!--End of Boilerplate content  ------------------------------------------>
 
-  <style>
-    .header {
-      /*padding:0 2%;*/
+  <style>.featured-list-item {
+      /* DO NOT DELETE THIS STYLE */
+      width: calc(25% - 20px) !important;
     }
   </style>
+
 </head>
 
 <body>
 <!-- HEADER INCLUSION     ------------------------------------------------>
-<?php include './template/header.php'; ?>
+<?php include ROOT.'/template/header.php'; ?>
 
 <!-- CAROUSEL SECTION     ------------------------------------------------>
 <div class="section-carousel">
@@ -66,10 +70,10 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
     <div class="carousel-slide active">
       <img alt="Slide 1" src="./img/slide1.jpg">
       <div class="carousel-slide-content">
-        <div class="carousel-slide-content-background"></div>
+        <div class="carousel-slide-content-background active" id="carouselContentBG"></div>
         <div class="carousel-slide-content-text">
-          <h2 class="resize-text">RTX 4090 24G</h2>
-          <p>GIGABYTE</p>
+          <h2 class="resize-text">GEFORCE RTX 4090 24G</h2>
+          <p>ZOTAC GAMING AMP EXTREME AIRO</p>
         </div>
       </div>
     </div>
@@ -78,8 +82,8 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
       <div class="carousel-slide-content">
         <div class="carousel-slide-content-background"></div>
         <div class="carousel-slide-content-text">
-          <h2 class="resize-text">Slide 2 Title</h2>
-          <p>Slide 2 Description</p>
+          <h2 class="resize-text">LOGITECH G305 LIGHTSPEED</h2>
+          <p>Wireless Gaming Mouse</p>
         </div>
       </div>
     </div>
@@ -88,8 +92,8 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
       <div class="carousel-slide-content">
         <div class="carousel-slide-content-background"></div>
         <div class="carousel-slide-content-text">
-          <h2 class="resize-text">Slide 3 Title</h2>
-          <p>Slide 3 Description</p>
+          <h2 class="resize-text">RAZER KRAKEN V3 PRO</h2>
+          <p>THE DEEPEST IMMERSION. UNLEASHED.</p>
         </div>
       </div>
     </div>
@@ -98,8 +102,8 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
       <div class="carousel-slide-content">
         <div class="carousel-slide-content-background"></div>
         <div class="carousel-slide-content-text">
-          <h2 class="resize-text">Slide 4 Title</h2>
-          <p>Slide 4 Description</p>
+          <h2 class="resize-text">DELL G7 15 GAMING LAPTOP</h2>
+          <p>DELL GAMING. UNLEASH YOUR POWER</p>
         </div>
       </div>
     </div>
@@ -142,7 +146,7 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
 
       // Extra items before
       for ($j = 0; $j < $extraItemsPerSide; $j++) {
-        echo "<div class='category-list-item'><div class='category-list-item-background' style='background-color: rgb(50 50 50 / 45%)'></div></div>";
+        echo "<div class='category-list-item'><div class='category-list-item-background' style='background-color: rgb(0 120 255 / 15%)'></div></div>";
       }
 
       // Actual category items
@@ -152,7 +156,7 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
         $imageName = strtolower(str_replace(' ', '_', $categoryName));
         $imagePath = '/compstore/img/catg_' . $imageName . '.jpg';
         echo "
-                    <div class='category-list-item'>
+                    <div class='category-list-item' id='catListItem' value='$categoryName' onclick='window.location.href=\"./storeTesting?search=$categoryName\"'>
                         <div class='category-list-item-background unskew_background' style='--img_url: url($imagePath)'></div>
                         <span class='category-list-item-label'>{$categoryName}</span>
                     </div>";
@@ -160,7 +164,7 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
 
       // Extra items after
       for ($j = 0; $j < $extraItemsPerSide; $j++) {
-        echo "<div class='category-list-item'><div class='category-list-item-background' style='background-color: rgb(50 50 50 / 45%)'></div></div>";
+        echo "<div class='category-list-item'><div class='category-list-item-background' style='background-color: rgb(0 120 255 / 15%)'></div></div>";
       }
 
       echo "</div>";

@@ -1,6 +1,7 @@
 // carousel animation
 document.addEventListener('DOMContentLoaded', function () {
   const slides = document.querySelectorAll('.carousel-slide');
+  const contentBG = document.querySelectorAll('.carousel-slide-content-background');
   const indicators = document.querySelectorAll('.indicator');
   const sliderArrows = document.querySelectorAll('.arrow-icon');
   let currentSlide = 0;
@@ -9,10 +10,19 @@ document.addEventListener('DOMContentLoaded', function () {
   function showSlide(index) {
     slides[currentSlide].classList.remove('active');
     indicators[currentSlide].classList.remove('active');
+    contentBG[currentSlide].classList.remove('active');
     currentSlide = (index + slides.length) % slides.length;
     slides[currentSlide].classList.add('active');
     indicators[currentSlide].classList.add('active');
+    contentBG[currentSlide].classList.add('active');
+    // contentBG.style.setProperty('--carousel_bg', imgURL);
+
+    contentBG.forEach(function (item, index) {
+      item.style.setProperty('--carousel_bg', `url(../img/slide-content-bg${index+1}.jpg)`);
+    });
+    console.log(index);
   }
+    // document.documentElement.style.setProperty('--carousel_bg', `url(./img/slide-content-bg${currentSlide}.jpg)`);
 
   function nextSlide() {
     showSlide(currentSlide + 1);
@@ -53,16 +63,6 @@ document.addEventListener('DOMContentLoaded', function () {
 // Other Scripts
 // ================================================
 
-// function showDropdownMenu() {
-//   let userNameLabel = document.getElementById("userNameLabel")
-//   let userOptionsDiv = document.getElementById('userOptionsDiv');
-//
-//   userNameLabel.addEventListener('click', function () {
-//     userOptionsDiv.style.display = 'flex';
-//   });
-//   return false;
-// }
-
 document.addEventListener('DOMContentLoaded', function () {
   let userNameLabel = document.getElementById("userNameLabel")
   let userNameLabelWrapper = document.getElementById('userNameLabelWrapper');
@@ -100,13 +100,12 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 
 
-// document.querySelector('.resize-text').forEach(function(){
-//   let el= document.querySelector(this);
-//   let textLength = el.html().length;
-//   if (textLength > 5) {
-//     el.css('font-size', '0.8em');
-//   }
-// });
+
+let catListItem = document.getElementById('catListItem');
+catListItem.addEventListener('click', function () {
+  let param = catListItem.value;
+  console.log(param);
+})
 
 
 // ================================================
