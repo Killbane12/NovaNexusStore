@@ -9,9 +9,11 @@ if (isset($_SESSION['customer_id']) && $_SESSION['customer_id'] == !'') {
   $customerPhone = $_SESSION['customer_phone'];
   $customerAddress = $_SESSION['customer_address'];
   $cartItemCount = $_SESSION['cart_item_count'];
-  echo $customerID . " " . $customerEmail . " " . $customerName . " " . $customerPhone;
-  echo "<br>";
-  echo $customerAddress;
+
+  //mewa damme for testing only
+//  echo $customerID . " " . $customerEmail . " " . $customerName . " " . $customerPhone;
+//  echo "<br>";
+//  echo $customerAddress;
 
 } else {
   $userLoginLabel = 'LOGIN / REGISTER';
