@@ -13,8 +13,8 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact Us | Nova Nexus</title>
-    <link rel="stylesheet" href="style.css" type="text/css">
+    <title>Contact Us | NovaNexus Technologies Sri Lanka</title>
+    <link rel="stylesheet" href="./css/about.css" type="text/css">
     <link href="https://kit.fontawesome.com/c32adfdcda.js" crossorigin="anonymous" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 </head>
@@ -33,7 +33,7 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
         <div class="container">
             <div class="section-header">
                 <h2>Contact Us</h2>
-                <p>At Nova Nexus, we're here to help you find the perfect computer parts online. Whether you have questions, feedback, or need assistance, please reach out to us. You can contact us via email at example@gmail.com or call us at 0xx xx xx xxx. We look forward to hearing from you!</p><br><br>
+                <p>At NovaNexus, we're here to help you find the perfect computer parts online. Whether you have questions, feedback, or need assistance, please reach out to us. You can contact us via email at example@gmail.com or call us at 0xx xx xx xxx. We look forward to hearing from you!</p><br><br>
             </div>
             <div class="row">
                 <div class="contact-info">
