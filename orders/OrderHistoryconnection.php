@@ -1,14 +1,13 @@
 <?php
 session_start();
 if (!isset($_SESSION['username'])) {
-// User is not logged in, redirect to login page
-  header('Location: login.html');
+  header('Location: ../login.html');
   exit();
 }
 
 $username = $_SESSION['username'];
 $conn = new mysqli("localhost", "root", "", "novanexus");
-$query = "SELECT customer_id FROM customer WHERE email='$username'";  //email as username
+$query = "SELECT customer_id FROM customer WHERE email='$username'";
 $result = mysqli_query($conn, $query);
 $user = mysqli_fetch_assoc($result);
 $user_id = $user['customer_id'];;
@@ -32,10 +31,8 @@ if ($result->num_rows > 0) {
   }
 }
 
-// Close the database connection
 $conn->close();
 
-// Output the order history as JSON
 $json_rows = json_encode($rows);
 echo $json_rows;
 
