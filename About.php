@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us | Nova Nexus</title>
+    <title>About Us | NovaNexus Technologies Sri Lanka</title>
     <link rel="stylesheet" href="style.css" type="text/css">
 </head>
 <body>
@@ -18,8 +18,8 @@
         </nav>
         <div class="container">
             <div class="hero-content">
-                <h2>Welcome to Nova Nexus</h2>
-                <p>Welcome to our Nova Nexus company, your go-to source for top-quality computer parts and accessories. We are dedicated to providing high-performance, reliable components, and exceptional customer service. Founded in 2024, we started in Homagama with a passion for technology and innovation. Today, we proudly serve tech enthusiasts and professionals worldwide, delivering the latest and most reliable computer parts to your doorstep. At Nova Nexus, we aim to make your shopping experience seamless and enjoyable.</p>
+                <h2>Welcome to NovaNexus Technologies Sri Lanka</h2>
+                <p>Welcome to our NovaNexus company, your go-to source for top-quality computer parts and accessories. We are dedicated to providing high-performance, reliable components, and exceptional customer service. Founded in 2024, we started in Homagama with a passion for technology and innovation. Today, we proudly serve tech enthusiasts and professionals worldwide, delivering the latest and most reliable computer parts to your doorstep. At Nova Nexus, we aim to make your shopping experience seamless and enjoyable.</p>
             </div>
         </div>
     </section>
@@ -62,4 +62,3 @@
     </section>
 </body>
 </html>
-
