@@ -1,9 +1,11 @@
 <?php
 global $conn;
 define("ROOT", $_SERVER['DOCUMENT_ROOT'] . '/compstore');
-session_start();
+
+//session_start();
 require_once './php/db_connection.php';
 require_once './php/functions.php';
+require_once './php/addToCart.php';
 
 // Check if user is logged in
 $is_logged_in = isset($_SESSION['customer_id']) && $_SESSION['customer_id'] !== '';
@@ -30,58 +32,6 @@ if (!$product) {
     exit();
 }
 
-// Handle Add to Wishlist
-if (isset($_POST['add_to_wishlist'])) {
-    if (!$is_logged_in) {
-        header("Location: ./php/login.php");
-        exit();
-    }
-    $customer_id = $_SESSION['customer_id'];
-    $stmt = $conn->prepare("INSERT INTO Wishlist (customer_id, product_id) VALUES (?, ?)");
-    $stmt->bind_param("ii", $customer_id, $product_id);
-    $stmt->execute();
-    $stmt->close();
-    // You might want to add some success message here
-}
-
-// Handle Add to Cart
-if (isset($_POST['add_to_cart'])) {
-    if (!$is_logged_in) {
-        header("Location: ./php/login.php");
-        exit();
-    }
-    $customer_id = $_SESSION['customer_id'];
-    $quantity = isset($_POST['quantity']) ? intval($_POST['quantity']) : 1;
-
-    // Check if customer already has a cart
-    $stmt = $conn->prepare("SELECT cart_id FROM Cart WHERE customer_id = ?");
-    $stmt->bind_param("i", $customer_id);
-    $stmt->execute();
-    $result = $stmt->get_result();
-    if ($result->num_rows == 0) {
-        // Create a new cart
-        $stmt = $conn->prepare("INSERT INTO Cart (customer_id) VALUES (?)");
-        $stmt->bind_param("i", $customer_id);
-        $stmt->execute();
-        $cart_id = $conn->insert_id;
-    } else {
-        $cart = $result->fetch_assoc();
-        $cart_id = $cart['cart_id'];
-    }
-    $stmt->close();
-
-    // Add item to cart
-    $stmt = $conn->prepare("INSERT INTO Cart_Item (cart_id, product_id, quantity) VALUES (?, ?, ?)");
-    $stmt->bind_param("iii", $cart_id, $product_id, $quantity);
-    $stmt->execute();
-    $stmt->close();
-
-    // Update cart item count in session
-    $_SESSION['cart_item_count'] = ($_SESSION['cart_item_count'] ?? 0) + $quantity;
-
-    // You might want to add some success message here
-}
-
 ?>
 
 <!DOCTYPE html>
@@ -103,7 +53,7 @@ if (isset($_POST['add_to_cart'])) {
     <script src="/compstore/js/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
             crossorigin="anonymous"></script>
     <script src="/compstore/js/details.js"></script>
-    <script src="/compstore/js/app.js"></script>
+<!--    <script src="/compstore/js/app.js"></script>-->
 
     <meta content="" name="description">
     <meta content="" property="og:title">
@@ -193,7 +143,7 @@ if (isset($_POST['add_to_cart'])) {
                                 <input type="number" id="quantity" name="quantity" value="1" min="1">
                                 <button type="button" id="quantity-plus">+</button>
                             </div>
-                            <button type="submit" name="add_to_cart" class="add-to-cart">ADD TO CART</button>
+                            <button type="button" name="add_to_cart" class="add-to-cart" onclick="window.location.href='./php/addToCart.php?add_to_cart=<?php echo urlencode($product_id)?>&quantity='+quantityInput.value">ADD TO CART</button>
                         </div>
                         <div>
                             <button type="submit" name="add_to_wishlist" class="add-to-wishlist">
