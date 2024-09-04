@@ -4,7 +4,7 @@ global $conn;
 require_once 'db_connection.php';
 //require_once './functions.php';
 
-$product_id = isset($_GET['add_to_cart']) ? intval($_GET['add_to_cart']) : 0;
+$product_id = '';
 $customer_id = $_SESSION['customer_id'];
 $quantity = isset($_GET['quantity']) ? intval($_GET['quantity']) : 1;
 
@@ -19,9 +19,11 @@ if (!$is_logged_in) {
 echo '<script>console.log("ccust id is'.$customer_id.'")</script>';
 
 if (isset($_GET['add_to_cart'])) {
+  $product_id = intval($_GET['add_to_cart']);
   addItemToCart($conn, $product_id,$quantity);
 }
 if (isset($_GET['add_to_wishlist'])) {
+  $product_id = intval($_GET['add_to_wishlist']);
   addItemToWishlist($conn, $product_id);
 }
 ?>
@@ -37,9 +39,11 @@ function addItemToWishlist($conn, $product_id) {
     $stmt->close();
 
     echo '<script>alert("Added to wishlist successfully!")</script>';
+    header('Location: ../wishlist.php');
   }
   else {
     echo '<script>alert("Wishlist Failed!")</script>';
+    header('Location: ../details.php?id='.$product_id);
   }
 }
 ?>
@@ -79,6 +83,7 @@ function addItemToCart($conn, $product_id, $quantity)
     $_SESSION['cart_item_count'] = ($_SESSION['cart_item_count'] ?? 0) + $quantity;
 
     echo '<script>alert("Added to cart successfully!")</script>';
+    header('Location: ../cart.php');
   }
 }
 

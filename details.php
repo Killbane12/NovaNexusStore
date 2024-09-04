@@ -146,7 +146,7 @@ if (!$product) {
                             <button type="button" name="add_to_cart" class="add-to-cart" onclick="window.location.href='./php/addToCart.php?add_to_cart=<?php echo urlencode($product_id)?>&quantity='+quantityInput.value">ADD TO CART</button>
                         </div>
                         <div>
-                            <button type="submit" name="add_to_wishlist" class="add-to-wishlist">
+                            <button type="button" name="add_to_wishlist" class="add-to-wishlist" onclick="window.location.href='./php/addToCart.php?add_to_wishlist=<?php echo urlencode($product_id)?>'">
                                 <i class="fas fa-heart"></i>ADD TO WISHLIST
                             </button>
                         </div>
