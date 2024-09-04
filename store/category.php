@@ -19,7 +19,7 @@ if (isset($_POST["submit"])) {
     if ($stmt->execute()) {
         echo "<script>
                 alert('New category inserted successfully');
-                window.location.href = 'admin/admin_panel.php';
+                window.location.href = '../NovaNexus-Admin/admin_panel.php';
               </script>";
     } else {
         echo "<script>
