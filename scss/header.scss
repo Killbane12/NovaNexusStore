@@ -90,6 +90,12 @@ body {
     align-items: center;
     height: 100%;
 
+    &-anchor {
+      display: flex;
+      align-items: center;
+      height: 100%;
+    }
+
     &-img {
       height: 80%;
     }

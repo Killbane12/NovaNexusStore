@@ -74,7 +74,7 @@ if (isset($_GET['search'])) {
 <header class="header-main" id="headerMain">
   <div class="header" id="headerInner">
     <div class="header-logo" id="headerLogoBox">
-      <a href="/compstore">
+      <a href="/compstore" class="header-logo-anchor">
         <img class="header-logo-img" src="/compstore/img/novanexus-logo-no-bg.png" alt="NovaNexus Technologies Logo">
       </a>
     </div>

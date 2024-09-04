@@ -197,7 +197,7 @@ function generateProductItemHTML($product): string
   }
 
   $html = "
-    <div class='featured-list-item'>
+    <div class='featured-list-item' onclick='window.location.href=\"./details.php?id={$productId}\"'>
         <div class='featured-item-imageBox'>
             <div class='featured-item-imageBox-img'>
                 <img src='/compstore/img/products/$imageFilename' alt='$productName'>
