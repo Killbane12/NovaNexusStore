@@ -93,8 +93,8 @@ if (!$product) {
         <div class="section-details-right">
             <div class="product-breadcrumb" id="product-breadcrumb">
                 <a href="/">Home</a> /
-                <a href="/store">Store</a> /
-                <a href="/store/pc-components">PC Components</a> /
+                <a href="/%23untracked/store">Store</a> /
+                <a href="/%23untracked/store/pc-components">PC Components</a> /
                 <a href="/store/pc-components/<?php echo strtolower($product['category_name']); ?>"><?php echo htmlspecialchars($product['category_name']); ?></a>
                                      /
                 <br> <?php echo htmlspecialchars($product['product_name']); ?>
@@ -162,7 +162,7 @@ if (!$product) {
                     <div id="product-categories">
                         <span class="meta-label">Categories:</span>
                         <a class="meta-content meta-categories"
-                           id="meta-categories" href="./storeTesting?search=<?php echo urlencode($product['category_name']);?>"><?php echo urlencode($product['category_name']);?></a>
+                           id="meta-categories" href="./store?search=<?php echo urlencode($product['category_name']);?>"><?php echo urlencode($product['category_name']);?></a>
                     </div>
 
 
@@ -171,7 +171,7 @@ if (!$product) {
                           <?php
                           $keywords = explode(',', $product['keywords']);
                           foreach ($keywords as $keyword) {
-                            echo '<a class="meta-content meta-tags" id="meta-tags" href="./storeTesting?search='.$keyword.'">'.$keyword.',</a>&nbsp;';
+                            echo '<a class="meta-content meta-tags" id="meta-tags" href="./store?search='.$keyword.'">'.$keyword.',</a>&nbsp;';
                           }
                           ?>
                     </div>

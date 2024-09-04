@@ -61,7 +61,7 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
 
 <body>
 <!-- HEADER INCLUSION     ------------------------------------------------>
-<?php include ROOT.'/template/header.php'; ?>
+<?php include './template/header.php'; ?>
 
 <!-- CAROUSEL SECTION     ------------------------------------------------>
 <div class="section-carousel">
@@ -156,7 +156,7 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
         $imageName = strtolower(str_replace(' ', '_', $categoryName));
         $imagePath = '/compstore/img/catg_' . $imageName . '.jpg';
         echo "
-                    <div class='category-list-item' id='catListItem' value='$categoryName' onclick='window.location.href=\"./storeTesting?search=$categoryName\"'>
+                    <div class='category-list-item' id='catListItem' value='$categoryName' onclick='window.location.href=\"store.php?search=$categoryName\"'>
                         <div class='category-list-item-background unskew_background' style='--img_url: url($imagePath)'></div>
                         <span class='category-list-item-label'>{$categoryName}</span>
                     </div>";

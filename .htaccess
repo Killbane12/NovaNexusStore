@@ -4,9 +4,10 @@ RewriteEngine ON
 #Handle Requests
 RewriteRule ^details?$ details.php [NC]
 RewriteRule ^root?$ ./ [NC]
-RewriteRule ^/compStore?$ ./index.php [NC]
-RewriteRule ^login?$ login.html [NC]
+#RewriteRule ^/compStore?$ ./index.php [NC]
+RewriteRule ^/NovaNexus?$ ./index.php [NC]
+RewriteRule ^login?$ ./login.html [NC]
 RewriteRule ^logout?$ ./php/logout.php [NC]
 RewriteRule ^details?$ ./details.php [NC]
-RewriteRule ^storeTesting?$ ./storeTesting/index.php [NC]
+RewriteRule ^store?$ ./store.php [NC]
 

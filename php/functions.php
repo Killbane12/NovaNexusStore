@@ -322,14 +322,14 @@ function generateSitemap($conn)
   // Dynamic breadcrumb based on the search or category
   if (($sitemapText !== '') && isset($_GET['search'])) {
     $search = htmlspecialchars($_GET['search'], ENT_QUOTES, 'UTF-8');
-    echo "<a href='/compstore'>Home</a> > <a href='/compstore/storetesting'>Store</a> > <span>Search Results for \"$sitemapText\"</span>";
+    echo "<a href='/compstore'>Home</a> > <a href='/compstore/store'>Store</a> > <span>Search Results for \"$sitemapText\"</span>";
   } else {
     echo "<a href='/compstore'>Home</a> > <span>All Products</span>";
   }
   // Dynamic breadcrumb based on the search or category
 //  if (isset($_GET['search'])) {
 //    $search = htmlspecialchars($_GET['search'], ENT_QUOTES, 'UTF-8');
-//    echo "<a href='/compstore'>Home</a> > <a href='/compstore/storetesting'>Store</a> > <span>Search Results for \"$search\"</span>";
+//    echo "<a href='/compstore'>Home</a> > <a href='/compstore/store'>Store</a> > <span>Search Results for \"$search\"</span>";
 //  } else {
 //    echo "<a href='/compstore'>Home</a> > <span>All Products</span>";
 //  }

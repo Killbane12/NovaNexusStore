@@ -7,7 +7,7 @@ module.exports = merge(common, {
   mode: 'production',
   plugins: [
     new HtmlWebpackPlugin({
-      template: './index.php',
+      template: './store.php',
     }),
     new CopyPlugin({
       patterns: [

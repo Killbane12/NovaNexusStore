@@ -74,19 +74,19 @@ if (isset($_GET['search'])) {
 <header class="header-main" id="headerMain">
   <div class="header" id="headerInner">
     <div class="header-logo" id="headerLogoBox">
-      <a href="/compstore" class="header-logo-anchor">
+      <a href="./" class="header-logo-anchor">
         <img class="header-logo-img" src="/compstore/img/novanexus-logo-no-bg.png" alt="NovaNexus Technologies Logo">
       </a>
     </div>
     <nav class="header-nav">
       <ul>
-        <li><a href="/compStore">HOME</a></li>
-        <li><a href="/compStore/storeTesting">STORE</a></li>
+        <li><a href="./">HOME</a></li>
+        <li><a href="./store">STORE</a></li>
         <li><a href="#">CONTACT US</a></li>
       </ul>
     </nav>
     <div class="header-search" id="searchBox">
-      <form method="get" action="/compstore/storeTesting">
+      <form method="get" action="./store">
         <input class="header-search-textbox" id="searchInput" name="search" placeholder="Search for products" type="text" value="<?php echo $searchParam; ?>">
         <button class="header-search-button">
           <span class="fa-solid fa-magnifying-glass search-icon"></span>
