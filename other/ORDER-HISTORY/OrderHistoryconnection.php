@@ -24,14 +24,18 @@ $sql = "SELECT *
     WHERE oi.customer_id = '$user_id'
         ";
 $result = $conn->query($sql);
+
 $rows = array();
 if ($result->num_rows > 0) {
-    while($row = $result->fetch_assoc()) {
-        $rows[] = $row;
-    }
+  while ($row = $result->fetch_assoc()) {
+    $rows[] = $row;
+  }
 }
+
+// Close the database connection
 $conn->close();
 
+// Output the order history as JSON
 $json_rows = json_encode($rows);
-
 echo $json_rows;
+

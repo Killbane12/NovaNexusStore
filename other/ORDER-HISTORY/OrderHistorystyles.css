@@ -1,40 +1,43 @@
 @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap");
 @import url(https://fonts.googleapis.com/css?family=Open+Sans:400,600);
+
 .my-body {
   font-family: "Montserrat", sans-serif;
-  border: 1px solid black;
-  color: #e9ebed;
   margin: 0;
   padding: 0;
+  color: #e9ebed;
+  border: 1px solid black;
 }
+
 .search-input {
-  background-color: #eee4e4;
-  color: #101d2b;
+  font-size: 1rem;
   padding: 5px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  color: #101d2b;
   border: 2px solid #e30000;
   border-radius: 5px;
-  font-size: 1rem;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  background-color: #eee4e4;
 }
 
-
 .list-items {
+  font-size: 1.1rem;
   display: flex;
+  flex-wrap: nowrap;
   justify-content: space-between;
+  list-style: none;
+  transition: color 0.3s ease;
   text-transform: uppercase;
   -moz-column-gap: 15px;
   column-gap: 15px;
-  flex-wrap: nowrap;
-  font-size: 1.1rem;
-  transition: color 0.3s ease;
-  list-style: none;
 }
+
 @media (min-width: 768px) {
   .list-items {
     -moz-column-gap: 30px;
     column-gap: 30px;
   }
 }
+
 @media (max-width: 768px) {
   .list-items {
     display: contents;
@@ -42,20 +45,22 @@
   }
 }
 .list-item {
-  margin: 5px 0;
   font-weight: bold;
+  margin: 5px 0;
   transition: color 0.3s ease;
 }
+
 @media (min-width: 768px) {
   .list-item {
     margin: 0;
   }
 }
+
 .list-item:hover {
-  color: #e63521;
   cursor: pointer;
-  animation: text-hover 0.3s ease-in-out;
   transform: scale(1.1);
+  animation: text-hover 0.3s ease-in-out;
+  color: #e63521;
 }
 @keyframes text-hover {
   from {
@@ -65,15 +70,17 @@
     color: #e63521;
   }
 }
+
 a {
   margin: 6px;
-  color: #ffffff;
-  text-decoration: none;
   transition: color 0.3s ease;
+  text-decoration: none;
+  color: #ffffff;
 }
+
 a:hover {
-  color: #e63521;
   animation: link-hover 0.3s ease-in-out;
+  color: #e63521;
 }
 @keyframes link-hover {
   from {
@@ -83,117 +90,138 @@ a:hover {
     color: #e63521;
   }
 }
-  .search-container {
-    margin-top: 10px;
-    width: 100%;
-  }
-  .list-items {
-    -moz-column-gap: 5px;
-    column-gap: 5px;
-  }
-  .footer {
-    flex-direction: column;
-    text-align: center;
-  }
+
+.search-container {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.list-items {
+  -moz-column-gap: 5px;
+  column-gap: 5px;
+}
+
+.footer {
+  flex-direction: column;
+  text-align: center;
+}
+
 @media (max-width: 1080px) {
   .logo {
     width: 90px;
     height: auto;
   }
+
   .search-container {
     padding-top: 0px;
   }
+
   .list-items {
+    display: flex;
     -moz-column-gap: 8px;
     column-gap: 8px;
-    display: flex;
   }
 }
+
 @media (min-width: 1440px) {
   .logo {
     width: 160px;
     height: auto;
   }
+
   .search-container {
     margin-top: 50px;
   }
+
   .list-items {
     -moz-column-gap: 35px;
     column-gap: 35px;
   }
 }
+
 @media (min-width: 1014px) and (max-width: 1024px) {
   .logo {
     width: 100px;
     height: auto;
   }
+
   .search-container {
     margin-top: 30px;
   }
+
   .list-items {
     -moz-column-gap: 20px;
     column-gap: 20px;
   }
 }
+
+
 @media (max-width: 768px) {
   .Header {
-    flex-direction: column;
     align-items: stretch;
+    flex-direction: column;
   }
+
   .logo {
     width: 80px;
     height: auto;
     margin-bottom: 10px;
   }
+
   .list-items {
-    width: 100%;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
+
+    width: 100%;
   }
 }
+
 @media (max-width: 600px) {
   .list-items {
     display: block;
     text-align: center;
   }
+
   .list-items .list-item {
     margin: 5px 0;
   }
 }
+
 *,
 *:before,
 *:after {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
+
 .div-table {
   display: flex;
-  width: 100%;
-  justify-content: center;
-  text-align: center;
   overflow: auto;
+  justify-content: center;
+  width: 100%;
+  text-align: center;
 }
 table {
-  background: #151c1e;
-  border-radius: 0.25em;
-  border-collapse: collapse;
   justify-content: center;
   width: 100%;
+  border-collapse: collapse;
   text-align: center;
+  border-radius: 0.25em;
+  background: #151c1e;
 }
 th {
-  border-bottom: 1px solid #364043;
-  color: #e2b842;
   font-size: 0.85em;
   font-weight: 600;
   padding: 0.5em 1em;
+  color: #e2b842;
+  border-bottom: 1px solid #364043;
 }
 td {
-  color: #fff;
   font-weight: 400;
   padding: 0.65em 1em;
+  color: #fff;
 }
 .disabled td {
   color: #4f5f64;
@@ -203,4 +231,6 @@ tbody tr {
 }
 tbody tr:hover {
   background: #014055;
-} /*# sourceMappingURL=styles.css.map */
+}
+
+/*# sourceMappingURL=styles.css.map */

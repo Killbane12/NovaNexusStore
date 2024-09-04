@@ -12,57 +12,92 @@ $(document).ready(function () {
     }
   });
 
-  function searchTable(value, data) {
-    var filteredData = [];
-    for (var i = 0; i < data.length; i++) {
 
-      var order_id = data[i].order_id;
-      var customer_id = data[i].customer_id;
-      var order_date = data[i].order_date;
-      var total_amount = data[i].total_amount;
-      var Payment_status = data[i].Payment_status.toLowerCase();
-      var shipping_address = data[i].shipping_address.toLowerCase();
-      var order_status = data[i].order_status.toLowerCase();
-      // join the data to search for the value how? @pasan
-      if (
-        product_name.includes(value) ||
-        total_amount.includes(value) ||
-        order_date.includes(value)
-      ) {
-        filteredData.push(data[i]);
-      }
-    }
-    console.log("Filtered Data: ", filteredData); // Debug log
+  /**
+   * Filter the data based on the search value.
+   * @param {string} value - The search value.
+   * @param {Array} data - The data to be filtered.
+   * @returns {Array} - The filtered data.
+   */
+  function searchTable(value, data) {
+    // Filter the data based on the search value
+    const filteredData = data.filter(item => {
+      const {order_id, customer_id, order_date, total_amount, Payment_status, shipping_address, order_status} = item;
+      const lowerCaseValue = value.toLowerCase();
+
+      // Check if any property includes the search value
+      return (
+        order_id?.toString().includes(lowerCaseValue) ||
+        customer_id?.toString().includes(lowerCaseValue) ||
+        order_date?.toString().includes(lowerCaseValue) ||
+        total_amount?.toString().includes(lowerCaseValue) ||
+        Payment_status?.toLowerCase().includes(lowerCaseValue) ||
+        shipping_address?.toLowerCase().includes(lowerCaseValue) ||
+        order_status?.toLowerCase().includes(lowerCaseValue)
+      );
+    });
+
+    // Log the filtered data for debugging purposes
+    console.log("Filtered Data: ", filteredData);
+
+    // Return the filtered data
     return filteredData;
   }
 
+
+  /**
+   * Builds a table with the given data.
+   *
+   * @param {Array} data - The data to populate the table with.
+   */
   function buildTable(data) {
-    var table = document.getElementById("myTable");
-    table.innerHTML = `
-            <tr class="table-row">
-                <th class="table-cell">orderId</th>
-                <th class="table-cell">ProductName</th>
-                <th class="table-cell">orderDate</th>
-                <th class="table-cell">totalAmount</th>
-                <th class="table-cell">paymentStatus</th>
-                <th class="table-cell">shipping add</th>
-                <th class="table-cell">orderStatus</th>
-            </tr>`;
-    for (var i = 0; i < data.length; i++) {
-      var row = `
-                <tr class="table-row">
-                    <td class="table-cell">${data[i].order_id}</td>
-                    <td class="table-cell">${data[i].product_name}</td>
-                    <td class="table-cell">${data[i].order_date}</td>
-                    <td class="table-cell">${data[i].total_amount}</td>
-                    <td class="table-cell">${data[i].Payment_status}</td>
-                    <td class="table-cell">${data[i].shipping_address}</td>
-                    <td class="table-cell">${data[i].order_status}</td>
-                </tr>`;
-      table.innerHTML += row;
+
+    // Get the table element
+    const table = document.getElementById("myTable");
+
+    // Check if the table element exists
+    if (!table) {
+      console.error("Table element not found");
+      return;
     }
-    console.log("Table built with data: ", data); // Debug log
+
+    // Create the header row
+    const headerRow = `
+    <tr class="table-row">
+      <th class="table-cell">orderId</th>
+      <th class="table-cell">ProductName</th>
+      <th class="table-cell">orderDate</th>
+      <th class="table-cell">totalAmount</th>
+      <th class="table-cell">paymentStatus</th>
+      <th class="table-cell">shipping add</th>
+      <th class="table-cell">orderStatus</th>
+    </tr>`;
+
+    // Set the innerHTML of the table to the header row
+    table.innerHTML = headerRow;
+
+    // Iterate over each item in the data array
+    for (const item of data) {
+      // Create a row for each item
+      const row = `
+      <tr class="table-row">
+        <td class="table-cell">${item.order_id}</td>
+        <td class="table-cell">${item.product_name}</td>
+        <td class="table-cell">${item.order_date}</td>
+        <td class="table-cell">${item.total_amount}</td>
+        <td class="table-cell">${item.Payment_status}</td>
+        <td class="table-cell">${item.shipping_address}</td>
+        <td class="table-cell">${item.order_status}</td>
+      </tr>`;
+
+      // Insert the row before the last child of the table
+      table.insertAdjacentHTML("beforeend", row);
+    }
+
+    // Log the data used to build the table
+    console.log("Table built with data:", data);
   }
+
 
   function fetchNewData() {
     var myReq = new XMLHttpRequest();
@@ -83,7 +118,6 @@ $(document).ready(function () {
   }
 
   fetchNewData(); // Initial data fetch
-
   setInterval(() => {
     if (!$("#search-input").val()) {
       fetchNewData();
