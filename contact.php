@@ -52,7 +52,7 @@ if (!isset($_SESSION['customer_id']) || $_SESSION['customer_id'] === '') {
                         </div>
                         <div class="contact-info-content">
                             <h4>Phone</h4>
-                            <p>0x- xx xx xxx</p>
+                            <p>011-2 99 99 999</p>
                         </div>
                     </div>
                     <div class="contact-info-item">
