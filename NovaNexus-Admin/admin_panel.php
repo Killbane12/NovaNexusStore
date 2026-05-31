@@ -225,7 +225,7 @@
  <!-- Featured Section -->
 <div id="featured" class="section active">
     <h2>Featured</h2>
-    <h4>Add a new Featurd Items <button class="btn" onclick="window.location.href='insert_featurd.php'">Add New</button></h4>
+    <h4>Add a new Featured Items <button class="btn" onclick="window.location.href='insert_featured.php'">Add New</button></h4>
     <div class="scrollable-table">
         <table class="table1">
             <tr>
