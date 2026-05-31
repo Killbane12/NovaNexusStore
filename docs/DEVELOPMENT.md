@@ -18,7 +18,7 @@ This project runs on **PHP**, **HTML**, **CSS**, and **JavaScript** only. There 
 mysql -u root -p novanexus < db/novanexus.sql
 ```
 
-3. Adjust credentials in `php/db_connection.php` and `NovaNexus-Admin/conn.php` (or introduce a shared config later).
+3. Adjust credentials in [php/config.php](../php/config.php) (used by `php/db_connection.php` and `NovaNexus-Admin/conn.php`).
 
 ## Running the storefront
 
