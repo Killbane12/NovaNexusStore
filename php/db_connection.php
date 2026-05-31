@@ -1,12 +1,8 @@
 <?php
-$servername = "localhost";
-$username = "root";
-$password = "";
-$dbname = "novanexus";
-$conn = new mysqli($servername, $username, $password, $dbname);
+require_once __DIR__ . '/config.php';
+
+$conn = new mysqli($db_host, $db_user, $db_password, $db_name);
 
 if ($conn->connect_error) {
-  die("Connection failed: " . $conn->connect_error);
+  die('Connection failed: ' . $conn->connect_error);
 }
-
-?>
