@@ -2,8 +2,8 @@
 
 **Project:** NovaNexusStore  
 **Audit date:** May 31, 2026  
-**Last updated:** May 31, 2026 (Node/npm/Webpack removed from repo)  
-**Scope:** Full workspace (~248 files)  
+**Last updated:** May 31, 2026 (`codebase_cleanup` hygiene pass)  
+**Scope:** Full workspace (~250 files)  
 **Stack:** PHP, HTML, CSS (SCSS source), JavaScript only  
 
 ---
@@ -12,7 +12,7 @@
 
 NovaNexus Store is a **classic server-rendered PHP + MySQL** computer-parts e-commerce prototype. The stack is **PHP, HTML, CSS, and JavaScript only** — no Node.js runtime or build step in the repository.
 
-**May 2026 cleanup:** SCSS compilation is documented in [DEVELOPMENT.md](./DEVELOPMENT.md) using standalone **Dart Sass**.
+**May 2026 cleanup:** Node/npm/Webpack removed; SCSS via Dart Sass ([DEVELOPMENT.md](./DEVELOPMENT.md)). **Repo hygiene** on branch `codebase_cleanup`: demo cart removed, dev scripts under `dev/php/`, shared [php/config.php](../php/config.php), [README.md](../README.md) + [PROJECT-MAP.md](./PROJECT-MAP.md), portable `orders/` includes.
 
 **Verdict:** Suitable as a learning prototype or catalog demo. **Not production-ready** without major security and commerce-path work (auth, admin protection, cart/checkout, schema consistency).
 
@@ -24,7 +24,7 @@ NovaNexus Store is a **classic server-rendered PHP + MySQL** computer-parts e-co
 | Code quality         | D+          | Some prepared statements; heavy duplication and dead code       |
 | Security             | F           | Plaintext passwords, open admin, SQLi, no CSRF                  |
 | Performance          | C-          | OK for demo traffic; no pagination or caching                   |
-| Operability          | D-          | `docs/DEVELOPMENT.md` added; still no tests, env config, or CI  |
+| Operability          | C-          | README, PROJECT-MAP, DEVELOPMENT.md; `php/config.php`; no tests/CI yet |
 | Toolchain            | **Aligned** | Node removed; SCSS → CSS via Dart Sass (see DEVELOPMENT.md)     |
 
 
@@ -119,11 +119,11 @@ flowchart TB
 | Severity     | Issue                               | File(s)                                                                                                                                             | Why                                     | Recommendation                                       |
 | ------------ | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------- | ---------------------------------------------------- |
 | **Critical** | Hard-coded deploy path `/compstore` | `index.php`, `store.php`, `template/header.php`, `php/login.php`                                                                                    | Breaks on any other host/path           | Single `BASE_URL` from env; helper for all links     |
-| **Major**    | Duplicated DB bootstrap (5+ copies) | `php/db_connection.php`, `php/login.php`, `php/fetch_customer_cart_item_count.php`, `NovaNexus-Admin/conn.php`, `orders/OrderHistoryconnection.php` | Credential drift, no pooling            | One `config.php` + shared connection                 |
+| **Major**    | Duplicated DB bootstrap (remaining) | `php/login.php`, `php/fetch_customer_cart_item_count.php`, `orders/OrderHistoryconnection.php`                                                        | Credential drift                        | Use [php/config.php](../php/config.php) everywhere   |
 | **Major**    | No front controller / router        | Entire repo                                                                                                                                         | Inconsistent auth and includes          | `public/index.php` + router or framework             |
 | **Major**    | Side-effect includes                | `details.php` requires `php/addToCart.php`                                                                                                          | Cart logic on every product page load   | Split service from view; invoke only on cart actions |
 | **Major**    | Two admin auth/data models          | `admin_login.php` → `log_in`; `insert_admin.php` → `admin`                                                                                          | Login and CRUD may use different tables | One `admin` table; migrate and drop `log_in`         |
-| **Minor**    | Parallel demo frontends             | `cart.html` + `js/cart.js`, `other/` archives                                                                                                       | Unclear what is canonical               | Delete or move to `examples/`                        |
+| **Minor**    | `other/` archives (gitignored)      | `other/`                                                                                                                                            | Local bloat if present                  | Do not commit; delete locally                        |
 
 
 ---
@@ -152,15 +152,15 @@ flowchart TB
 | User registration          | HTML only, no PHP handler                    | `register/register.html`                                            |
 | Checkout / payments        | Static form, no backend                      | `checkout-form.html`                                                |
 | Store cart (real)          | Redirects to missing `cart.php`              | `php/addToCart.php`                                                 |
-| Cart UI                    | Client-side demo, not DB                     | `cart.html`, `js/cart.js`                                           |
+| Cart UI                    | Demo removed; server cart page still missing | `cart.html`, `js/cart.js` removed; `cart.php` still missing         |
 | Wishlist                   | Table in DB; no page; header `#`             | `php/addToCart.php`, `template/header.php`                          |
 | Profile                    | Static mock, wrong paths                     | `profile.php`                                                       |
 | Store sidebar filters (JS) | Incomplete                                   | `js/storeTest.js`                                                   |
 | Order history              | Broken session + SQL + field names           | `orders/OrderHistoryconnection.php`, `orders/OrderHistoryscript.js` |
 | Admin login vs CRUD        | Different tables/columns                     | `NovaNexus-Admin/admin_login.php` vs `insert_admin.php`             |
 | Storefront carousel        | Hardcoded slides; admin has `carousel` table | `index.php` vs `NovaNexus-Admin/update_carousel.php`                |
-| Credential redirect stub   | Leaks password in URL                        | `php/dummy.php`                                                     |
-| Debug filter page          | Exposed test output                          | `php/filterTest.php`                                                |
+| Dev login redirect stub    | Leaks password in URL if misused             | `dev/php/dummy.php` (relocated from `php/`)                         |
+| Dev filter debugger        | Exposed test output if URL reachable         | `dev/php/filterTest.php` (relocated from `php/`)                    |
 
 
 ### 2.3 Missing for standard e-commerce
@@ -196,7 +196,7 @@ flowchart TB
 | Severity  | Issue                                      | File(s)                            | Why                          | Fix                          |
 | --------- | ------------------------------------------ | ---------------------------------- | ---------------------------- | ---------------------------- |
 | **Major** | Table name casing (`Product` vs `product`) | `php/functions.php`, admin scripts | Linux MySQL case sensitivity | Standardize lowercase in SQL |
-| **Major** | Typos in filenames                         | `insert_featurd.php`               | Discoverability              | Rename + update links        |
+| ~~**Major**~~ | ~~Typos in filenames~~                 | `insert_featured.php`              | **Fixed** (May 2026)         | —                            |
 | **Minor** | Mixed HTML/PHP/JS in one file              | Most admin scripts                 | Hard to review               | Separate views               |
 | **Minor** | `other/` with `.rar` archives              | `other/`                           | Bloat                        | Remove from repo             |
 
@@ -221,7 +221,7 @@ flowchart TB
 | Severity     | Issue                                    | File(s)                                                | Why                                          | Fix                                       |
 | ------------ | ---------------------------------------- | ------------------------------------------------------ | -------------------------------------------- | ----------------------------------------- |
 | **Critical** | Plaintext password compare               | `php/login.php`                                        | No `password_verify`; sample passwords in DB | Hash on register; verify on login         |
-| **Critical** | Credentials in URL                       | `php/dummy.php`                                        | Query string logging / Referer leak          | Delete file                               |
+| **Critical** | Credentials in URL (dev script)          | `dev/php/dummy.php`                                    | Query string logging / Referer leak          | Do not deploy `dev/`; do not use in prod  |
 | **Critical** | Admin panel no auth gate                 | `NovaNexus-Admin/admin_panel.php`                      | Open admin UI and delete URLs                | Session check on every admin script       |
 | **Critical** | State-changing GET                       | `php/addToCart.php`, `NovaNexus-Admin/delete_*.php`    | CSRF / prefetch                              | POST + CSRF token                         |
 | **Major**    | Broken logged-in check                   | `template/header.php` L3: `== !''`                     | Logic bug                                    | `!== '' && isset(...)`                    |
@@ -297,7 +297,7 @@ flowchart TB
 | **Critical** | Schema drift vs code                     | SQL dump vs `carousel`, `log_in`, admin column names | Fresh import may break admin | Migrations / single source of truth            |
 | **Major**    | No root README / deploy doc              | —                                                    | Onboarding partial           | Add `README.md`; optional `docs/DEPLOYMENT.md` |
 | **Major**    | Debug alerts on contact page             | `contact.php`                                        | Bad UX                       | Remove                                         |
-| **Major**    | Windows-only includes in orders          | `orders/index.php` `..\template`                     | Fails on Linux               | `__DIR__`-based paths                          |
+| ~~**Major**~~ | ~~Windows-only includes in orders~~      | `orders/index.php`                                   | **Fixed** — `__DIR__` includes (May 2026)    | —                                              |
 | **Major**    | Duplicate `.htaccess` rules              | `.htaccess`                                          | Maintenance                  | Consolidate                                    |
 | **Minor**    | No Composer / autoload / static analysis | —                                                    | Quality decay                | Optional Composer for dev tools only           |
 
@@ -308,7 +308,7 @@ flowchart TB
 
 ### Immediate (before any public deploy)
 
-1. Remove `php/dummy.php`; fix customer auth with `password_verify` and hashed passwords.
+1. Fix customer auth with `password_verify` and hashed passwords (`dev/php/dummy.php` is dev-only; block `dev/` in production).
 2. Protect every `NovaNexus-Admin/*.php` with session check; block unauthenticated deletes.
 3. Replace `insert_record.php` and `OrderHistoryconnection.php` with prepared statements.
 4. Fix `template/header.php` session check; escape all echoed user input.
@@ -318,21 +318,30 @@ flowchart TB
 
 1. Implement `cart.php`, checkout handler, order transaction.
 2. Add `register.php` with validation and hashed passwords.
-3. Central `config.php` + `.env.example`; reduce hardcoded `/compstore`.
+3. ~~Central `config.php`~~ **Done** for storefront + admin conn; add `.env.example` and reduce hardcoded `/compstore`.
 4. CSRF on POST; cart/wishlist/delete via POST only.
 
-### Stack alignment (PHP / HTML / CSS / JS only) — completed May 2026
+### Stack alignment — completed May 2026
 
-- ~~Remove npm/Webpack files~~ **Done** (`package.json`, `package-lock.json`, `webpack.*.js` deleted).  
-- ~~Document Dart Sass workflow~~ **Done** — [DEVELOPMENT.md](./DEVELOPMENT.md).  
-- **Todo:** Add root `README.md` linking to `docs/DEVELOPMENT.md` and stating PHP is the backend (no separate API server).
+- ~~Remove npm/Webpack files~~ **Done**
+- ~~Document Dart Sass workflow~~ **Done** — [DEVELOPMENT.md](./DEVELOPMENT.md)
+- ~~Add README + project map~~ **Done** — [README.md](../README.md), [PROJECT-MAP.md](./PROJECT-MAP.md)
+- ~~Remove demo cart~~ **Done** — `cart.html`, `js/cart.js` deleted
+- ~~Relocate dev PHP scripts~~ **Done** — `dev/php/dummy.php`, `dev/php/filterTest.php`
+- ~~Shared DB config (partial)~~ **Done** — [php/config.php](../php/config.php) for `db_connection.php` + `conn.php`
+
+### Repo hygiene (`codebase_cleanup`) — completed May 2026
+
+**Done:** portable `orders/index.php` includes; rename `insert_featurd.php` → `insert_featured.php`.
+
+**Explicitly not changed:** `.htaccess`; `contact.php` test `alert()`; JS comment blocks in `app.js` / `details.js`; `php/fetch_customer_cart_item_count.php`; `img/slide1 - Copy.jpg`.
 
 ### Medium term
 
 1. Framework or routing + templating + repository layer.
 2. Pagination, caching, logging.
 3. PHPUnit + CI.
-4. Remove dead demos (`cart.html` / `js/cart.js`) or fully integrate.
+4. Implement `cart.php` / checkout (demo cart removed).
 
 ---
 
@@ -343,14 +352,17 @@ flowchart TB
 | ---------------- | --------------------------------------------------------------------------------------- |
 | Storefront pages | `index.php`, `store.php`, `details.php`, `contact.php`, `About.php`, `login.html`, …    |
 | Shared UI        | `template/header.php`, `template/footer.html`                                           |
-| Server logic     | `php/*.php`                                                                             |
+| Server logic     | `php/*.php` (excludes relocated dev scripts)                                            |
+| Shared DB config | `php/config.php`                                                                        |
 | Admin            | `NovaNexus-Admin/*.php`                                                                 |
 | Orders UI        | `orders/index.php`, `orders/OrderHistoryscript.js`, `orders/OrderHistoryconnection.php` |
+| Dev utilities    | `dev/php/dummy.php`, `dev/php/filterTest.php` — see `dev/README.md`                     |
 | Styles (served)  | `css/*.css`                                                                             |
 | Styles (source)  | `scss/*.scss` (compile via Dart Sass — see DEVELOPMENT.md)                              |
 | Scripts (served) | `js/app.js`, `js/storeTest.js`, `js/details.js`, `js/jquery-3.7.1.min.js`               |
 | Data             | `db/novanexus.sql`                                                                      |
-| Developer docs   | `docs/DEVELOPMENT.md`, `docs/TECHNICAL-AUDIT.md`                                        |
+| Developer docs   | `README.md`, `docs/DEVELOPMENT.md`, `docs/PROJECT-MAP.md`, `docs/TECHNICAL-AUDIT.md`    |
+| **Removed**      | `cart.html`, `js/cart.js`, `php/dummy.php`, `php/filterTest.php` (moved to `dev/php/`)  |
 
 
 ## Appendix B — “Backend” vs “API” glossary for this repo
@@ -373,6 +385,7 @@ flowchart TB
 | ---------- | ------------------------------------------------------------------------------------------------- |
 | 2026-05-31 | Initial technical audit                                                                           |
 | 2026-05-31 | Removed Node/npm/Webpack from repo; added `docs/DEVELOPMENT.md`; updated audit to reflect removal |
+| 2026-05-31 | `codebase_cleanup`: demo cart removed; dev scripts under `dev/php/`; README, PROJECT-MAP, `php/config.php`; orders includes; `insert_featured` rename |
 
 
 *End of audit.*
