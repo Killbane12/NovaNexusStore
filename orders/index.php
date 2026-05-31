@@ -12,7 +12,7 @@
 </head>
 <body>
 <!-- HEADER INCLUSION     ------------------------------------------------>
-<?php include '..\template\header.php'; ?>
+<?php require __DIR__ . '/../template/header.php'; ?>
 
 <div class="my-body">
   <header class="Header">
@@ -33,7 +33,7 @@
 </div>
 
 <!-- FOOTER INCLUSION    ------------------------------------------------>
-<?php include '..\template\footer.html'; ?>
+<?php require __DIR__ . '/../template/footer.html'; ?>
 <?php //include '..\..\template\script.php'; ?>
 </body>
 </html>
