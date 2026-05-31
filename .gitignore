@@ -81,10 +81,8 @@ fabric.properties
 # End of IntelliJ gitignore list
 #---------------------------------------------#
 
-node_modules
 .idea
 /fonts/
-dist
 .cache
 /store - Copy/
 other
